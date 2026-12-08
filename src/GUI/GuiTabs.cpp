@@ -357,6 +357,17 @@ void GameDatabaseTab()
     }
 }
 
+// --- About ---
+
+void AboutTab()
+{
+    ImGui::TextUnformatted("Jarvis - Version 0.1.0 (Pre-Release)");
+    ImGui::TextUnformatted("Copyright (c) 2026 Crypto137");
+    ImGui::TextUnformatted("This software is licensed under the MIT License.");
+    ImGui::TextUnformatted("See the included LICENSE file for more information.");
+    ImGui::TextLinkOpenURL("https://github.com/Crypto137/Jarvis", "https://github.com/Crypto137/Jarvis");
+}
+
 }  // namespace
 
 void Initialize(const GuiTabSettings& settings)
@@ -371,6 +382,7 @@ void Initialize(const GuiTabSettings& settings)
     gui.RegisterTab({ "SiteConfig",   &SiteConfigTab });
     gui.RegisterTab({ "Core",         &CoreTab });
     gui.RegisterTab({ "GameDatabase", &GameDatabaseTab });
+    gui.RegisterTab({ "About",        &AboutTab });
 }
 
 }  // namespace Jarvis::GuiTabs
