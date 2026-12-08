@@ -1,0 +1,68 @@
+#include "Hooks/PakFileSystemWrapper.h"
+
+#include <cstdio>
+
+#include "Gazillion/Core/Tracing/Tracing.h"
+#include "Gazillion/Game/GameDatabase/GameDatabasePaths.h"
+
+namespace Jarvis::PakFileSystemWrapper
+{
+
+namespace
+{
+
+constexpr int kPatchPakId = 2;
+
+bool s_patchPakEnabled = false;
+
+bool GetPatchPakPath(char* buffer, size_t len)
+{
+    if (!g_PatchPakFileName)
+        return false;
+
+    Gazillion::GameDatabasePaths* paths = Gazillion::GameDatabasePaths::Singleton();
+    if (!paths)
+        return false;
+
+    snprintf(buffer, len, "%s/%s", paths->m_gameDataRootFullPath.ToAnsi(), g_PatchPakFileName);
+    return true;
+}
+
+}  // namespace
+
+bool __fastcall PakFileSystem_Configure(Gazillion::PakFileSystem* pakFileSystem, Gazillion::Vector<Gazillion::PakFileConfigurationSetting*>& settings, bool maxLoad)
+{
+    char patchPakPath[260];
+    if (GetPatchPakPath(patchPakPath, sizeof(patchPakPath)))
+    {
+        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "PakFileSystem::Configure(): PatchPak = %s", patchPakPath);
+        
+        Gazillion::String path{};
+        path.m_ExternalBuffer = patchPakPath;
+        Gazillion::PakFileConfigurationSetting patchSettings{};
+        patchSettings.filePath = &path;
+        settings.push_back(&patchSettings);
+        s_patchPakEnabled = true;
+    }
+
+    return g_PakFileSystem_Configure(pakFileSystem, settings, maxLoad);
+}
+
+void* __fastcall PakFileSystem_LoadFromPak(Gazillion::PakFileSystem* pakFileSystem, Gazillion::String* fname, uint8_t flags, int pakId)
+{
+    if (s_patchPakEnabled && g_PakFileSystem_GetModTime)
+    {
+        char modTime[16];   // DateTime
+        if (g_PakFileSystem_GetModTime(pakFileSystem, fname, modTime, kPatchPakId))
+        {
+            Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]",
+                TRACE_FLAG_CORE, "PakFileSystem::LoadFromPak(): Loading patched file (fname = %s)", fname->ToAnsi());
+
+            return g_PakFileSystem_LoadFromPak(pakFileSystem, fname, flags, kPatchPakId);
+        }
+    }
+
+    return g_PakFileSystem_LoadFromPak(pakFileSystem, fname, flags, pakId);
+}
+
+}  // namespace Gazillion::PakFileSystemWrapper

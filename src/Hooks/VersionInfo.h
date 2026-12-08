@@ -1,0 +1,53 @@
+#pragma once
+
+#include <cstdint>
+
+namespace Jarvis
+{
+
+struct VersionInfoAddresses
+{
+    // D3D9 Hooking for ImGui injection
+    uint64_t GDynamicRHI;
+    uint64_t FD3D9DynamicRHI_vtable;
+
+    // Logging
+    uint64_t Tracing_OutputToLog;
+    uint64_t Tracing_currentLevel;
+    uint64_t Tracing_currentFlags;
+
+    // String
+    uint64_t String_assign;
+
+    // Vector
+    uint64_t Vector_PushBack8;
+
+    // ClientApp
+    uint64_t s_clientApp;
+    uint64_t UnrealClientApp_vtable;
+    uint64_t GetSiteConfigFromWeb;
+
+    // Core
+    uint64_t Core_s_singleton;
+
+    // GameDatabase
+    uint64_t PakFileSystem_Configure;
+    uint64_t PakFileSystem_GetModTime;
+    uint64_t PakFileSystem_LoadFromPak;
+    uint64_t GameDatabasePaths_s_singleton;
+
+    // (Optional) Crash dump fix for 1.41-1.48
+    uint64_t SetUnhandledExceptionFilter;
+};
+
+struct VersionInfo
+{
+    const char* name;
+    uint32_t timestamp;
+    uint32_t sizeOfImage;
+    VersionInfoAddresses addresses;
+};
+
+const VersionInfo* GetVersionInfo(uint32_t timestamp, uint32_t sizeOfImage);
+
+}  // namespace Jarvis
