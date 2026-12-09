@@ -68,6 +68,9 @@ void InitPointers()
 {
     assert(s_versionInfo);
 
+    Gazillion::Tracing::currentLevel = HookUtils::GetPointer<int>(s_versionInfo->addresses.Tracing_currentLevel);
+    Gazillion::Tracing::currentFlags = HookUtils::GetPointer<int>(s_versionInfo->addresses.Tracing_currentFlags);
+
     Gazillion::Tracing::OutputToLog =
         static_cast<Gazillion::Tracing::OutputToLogFn>(HookUtils::GetPointer(s_versionInfo->addresses.Tracing_OutputToLog));
 
@@ -144,8 +147,6 @@ void InitGui()
 
     GuiTabSettings settings{};
     settings.gameVersion = s_versionInfo->name;
-    settings.tracingLevel = HookUtils::GetPointer<int>(s_versionInfo->addresses.Tracing_currentLevel);
-    settings.tracingFlags = HookUtils::GetPointer<int>(s_versionInfo->addresses.Tracing_currentFlags);
 
     GuiTabs::Initialize(settings);
 }

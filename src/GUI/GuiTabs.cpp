@@ -8,6 +8,7 @@
 #include "Gazillion/ClientGame/System/SiteConfig.h"
 #include "Gazillion/Core/CoreGazillion.h"
 #include "Gazillion/Core/IO/Pakfile.h"
+#include "Gazillion/Core/Tracing/Tracing.h"
 #include "Gazillion/Game/GameDatabase/GameDatabasePaths.h"
 #include "GUI/GuiImpl.h"
 
@@ -103,7 +104,10 @@ constexpr size_t s_numLoggingChannels = sizeof(s_loggingChannels) / sizeof(s_log
 
 void LoggingTab()
 {
-    if (!s_settings.tracingLevel || !s_settings.tracingFlags)
+    int* tracingLevel = Gazillion::Tracing::currentLevel;
+    int* tracingFlags = Gazillion::Tracing::currentFlags;
+
+    if (!tracingLevel || !tracingFlags)
     {
         ImGui::TextUnformatted("Logging settings are not supported for this version of the game.");
         return;
@@ -111,13 +115,13 @@ void LoggingTab()
 
     if (ImGui::CollapsingHeader("Level", ImGuiTreeNodeFlags_DefaultOpen))
     {
-        ImGui::Combo("", s_settings.tracingLevel, s_loggingLevels, s_numLoggingLevels);
+        ImGui::Combo("", tracingLevel, s_loggingLevels, s_numLoggingLevels);
     }
 
     if (ImGui::CollapsingHeader("Channels", ImGuiTreeNodeFlags_DefaultOpen))
     {
         for (size_t i = 0; i < s_numLoggingChannels; ++i)
-            ImGui::CheckboxFlags(s_loggingChannels[i], s_settings.tracingFlags, 1 << i);
+            ImGui::CheckboxFlags(s_loggingChannels[i], tracingFlags, 1 << i);
     }
 }
 

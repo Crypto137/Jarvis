@@ -56,6 +56,9 @@ namespace Gazillion
 namespace Tracing
 {
 
+inline int* currentLevel = nullptr;
+inline int* currentFlags = nullptr;
+
 using OutputToLogFn = void(__cdecl*)(int level, const char* category, int flags, const char* format, ...);
 
 inline OutputToLogFn OutputToLog = nullptr;
