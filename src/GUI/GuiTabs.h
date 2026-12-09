@@ -1,19 +1,8 @@
 #pragma once
 
-namespace Jarvis
+namespace Jarvis::GuiTabs
 {
 
-struct GuiTabSettings
-{
-    // Dashboard
-    const char* gameVersion;
-};
+void Initialize();
 
-namespace GuiTabs
-{
-
-void Initialize(const GuiTabSettings& settings);
-
-}  // namespace GuiTabs
-
-}  // namespace Jarvis
+}  // namespace Jarvis::GuiTabs

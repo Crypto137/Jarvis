@@ -141,16 +141,6 @@ void InitWinApiWrapper()
     }
 }
 
-void InitGui()
-{
-    assert(s_versionInfo);
-
-    GuiTabSettings settings{};
-    settings.gameVersion = s_versionInfo->name;
-
-    GuiTabs::Initialize(settings);
-}
-
 void UpdateImGuiBridge()
 {
     assert(s_versionInfo);
@@ -225,7 +215,8 @@ void Init()
     InitClientAppWrapper();
     InitPakFileSystemWrapper();
     InitWinApiWrapper();
-    InitGui();
+    
+    GuiTabs::Initialize();
 
     if (s_minHookEnabled)
         MH_EnableHook(MH_ALL_HOOKS);

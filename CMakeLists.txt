@@ -15,6 +15,13 @@ add_library(jarvis SHARED
   src/Gazillion/Core/CommandLineArgs.cpp
   src/GUI/GuiImpl.cpp
   src/GUI/GuiTabs.cpp
+  src/GUI/Tabs/About.cpp
+  src/GUI/Tabs/Core.cpp
+  src/GUI/Tabs/Dashboard.cpp
+  src/GUI/Tabs/Game.cpp
+  src/GUI/Tabs/GameDatabase.cpp
+  src/GUI/Tabs/Logging.cpp
+  src/GUI/Tabs/XmlConfig.cpp
   src/Hooks/ClientAppWrapper.cpp
   src/Hooks/Hooks.cpp
   src/Hooks/HookUtils.cpp
