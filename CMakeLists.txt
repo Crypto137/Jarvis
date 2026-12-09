@@ -16,12 +16,12 @@ add_library(jarvis SHARED
   src/GUI/GuiImpl.cpp
   src/GUI/GuiTabs.cpp
   src/Hooks/ClientAppWrapper.cpp
-  src/Hooks/ExceptionFilter.cpp
   src/Hooks/Hooks.cpp
   src/Hooks/HookUtils.cpp
   src/Hooks/ImGuiBridge.cpp
   src/Hooks/PakFileSystemWrapper.cpp
   src/Hooks/VersionInfo.cpp
+  src/Hooks/WinApiWrapper.cpp
   ${IMGUI_DIR}/imgui.cpp
   ${IMGUI_DIR}/imgui_draw.cpp
   ${IMGUI_DIR}/imgui_tables.cpp

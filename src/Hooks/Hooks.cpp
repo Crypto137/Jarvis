@@ -17,11 +17,11 @@
 #include "GUI/GuiTabs.h"
 #include "Hooks/ClientAppWrapper.h"
 #include "Hooks/D3D9.h"
-#include "Hooks/ExceptionFilter.h"
 #include "Hooks/HookUtils.h"
 #include "Hooks/ImGuiBridge.h"
 #include "Hooks/PakFileSystemWrapper.h"
 #include "Hooks/VersionInfo.h"
+#include "Hooks/WinApiWrapper.h"
 
 namespace Gazillion
 {
@@ -137,17 +137,21 @@ void InitClientAppWrapper()
     HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Tick], &ClientAppWrapper::Tick, &ClientAppWrapper::g_TickOriginal);
 }
 
-// Hooks SetUnhandledExceptionFilter() to inject a custom unhandled exception filter implementation.
-void HookUnhandledExceptionFilterSetter()
+void InitWinApiWrapper()
 {
     assert(s_versionInfo);
 
-    if (!s_versionInfo->addresses.SetUnhandledExceptionFilter)
-        return;
+    if (s_versionInfo->addresses.CryptImportKey)
+    {
+        void** slot = HookUtils::GetPointer<void*>(s_versionInfo->addresses.CryptImportKey);
+        HookUtils::Patch(slot, &WinApiWrapper::CryptImportKey, &WinApiWrapper::g_CryptImportKeyOriginal);
+    }
 
-    void** slot = HookUtils::GetPointer<void*>(s_versionInfo->addresses.SetUnhandledExceptionFilter);
-
-    HookUtils::Patch(slot, &ExceptionFilter::SetUnhandledExceptionFilter, &ExceptionFilter::g_SetUnhandledExceptionFilterOriginal);
+    if (s_versionInfo->addresses.SetUnhandledExceptionFilter)
+    {
+        void** slot = HookUtils::GetPointer<void*>(s_versionInfo->addresses.SetUnhandledExceptionFilter);
+        HookUtils::Patch(slot, &WinApiWrapper::SetUnhandledExceptionFilter, &WinApiWrapper::g_SetUnhandledExceptionFilterOriginal);
+    }
 }
 
 void InitGui()
@@ -233,7 +237,7 @@ void Init()
 
     InitPointers();
     InitClientAppWrapper();
-    HookUnhandledExceptionFilterSetter();
+    InitWinApiWrapper();
     InitGui();
 
     s_running = true;

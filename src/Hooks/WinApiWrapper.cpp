@@ -1,8 +1,8 @@
-#include "Hooks/ExceptionFilter.h"
+#include "Hooks/WinApiWrapper.h"
 
 #include "Gazillion/Core/Tracing/Tracing.h"
 
-namespace Jarvis::ExceptionFilter
+namespace Jarvis::WinApiWrapper
 {
 
 namespace
@@ -23,4 +23,14 @@ LPTOP_LEVEL_EXCEPTION_FILTER WINAPI SetUnhandledExceptionFilter(LPTOP_LEVEL_EXCE
     return g_SetUnhandledExceptionFilterOriginal(UnhandledExceptionFilter);
 }
 
-}  // namespace Jarvis::ExceptionFilter
+BOOL WINAPI CryptImportKey(HCRYPTPROV hProv, const BYTE* pbData, DWORD dwDataLen, HCRYPTKEY hPubKey, DWORD dwFlags, HCRYPTKEY* phKey)
+{
+    // The client doesn't initialize the reserved field in PUBLICKEYSTRUC, causing compatibility issues in older versions of Wine.
+    // This is not relevant for 1.53, because it uses a different API for this (BCryptImportKey).
+    BLOBHEADER* blobHeader = reinterpret_cast<BLOBHEADER*>(const_cast<BYTE*>(pbData));
+    blobHeader->reserved = 0;
+
+    return g_CryptImportKeyOriginal(hProv, pbData, dwDataLen, hPubKey, dwFlags, phKey);
+}
+
+}  // namespace Jarvis::WinApiWrapper
