@@ -11,6 +11,7 @@ namespace Gazillion
 {
 
 struct Allocator;
+struct DateTime;
 
 struct PakFileConfigurationSetting
 {
@@ -41,7 +42,7 @@ struct PakFile
 struct PakFileSystem
 {
     using ConfigureFn = bool (__fastcall *)(PakFileSystem* pakFileSystem, Vector<PakFileConfigurationSetting*>& settings, bool maxLoad);
-    using GetModTimeFn = bool (__fastcall *)(PakFileSystem* pakFileSystem, String* fname, void* modTime, int pakId);
+    using GetModTimeFn = bool (__fastcall *)(PakFileSystem* pakFileSystem, String* fname, DateTime* modTime, int pakId);
     using LoadFromPakFn = void* (__fastcall *)(PakFileSystem* pakFileSystem, String* fname, uint8_t flags, int pakId);
 
     CriticalSection m_criticalSection;

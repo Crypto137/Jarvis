@@ -2,6 +2,7 @@
 
 #include <cstdio>
 
+#include "Gazillion/Core/System/Time.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
 #include "Gazillion/Game/GameDatabase/GameDatabasePaths.h"
 
@@ -52,8 +53,8 @@ void* __fastcall PakFileSystem_LoadFromPak(Gazillion::PakFileSystem* pakFileSyst
 {
     if (s_patchPakEnabled && g_PakFileSystem_GetModTime)
     {
-        char modTime[16];   // DateTime
-        if (g_PakFileSystem_GetModTime(pakFileSystem, fname, modTime, kPatchPakId))
+        Gazillion::DateTime modTime;
+        if (g_PakFileSystem_GetModTime(pakFileSystem, fname, &modTime, kPatchPakId))
         {
             Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]",
                 TRACE_FLAG_CORE, "PakFileSystem::LoadFromPak(): Loading patched file (fname = %s)", fname->ToAnsi());
