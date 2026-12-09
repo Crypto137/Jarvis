@@ -23,4 +23,9 @@ constexpr AreaId g_AreaIdInvalid = 0;
 constexpr CellId g_CellIdInvalid = 0;
 constexpr EntityId g_EntityIdInvalid = 0;
 
+// Replication
+using ReplicationId = uint64_t;
+
+constexpr ReplicationId INVALID_RID = 0;
+
 }  // namespace Gazillion

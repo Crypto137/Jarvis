@@ -3,6 +3,7 @@
 #include <cstdint>
 
 #include "Gazillion/Core/CommandLineArgs.h"
+#include "Gazillion/Core/Collections/Vector.h"
 #include "Gazillion/Core/Debug/Debug.h"
 #include "Gazillion/Game/Type/GameType.h"
 
@@ -11,6 +12,7 @@ namespace Gazillion
 
 struct Allocator;
 struct SiteConfig;
+struct ClientGame;
 struct ClientAppSettingsPostCoreInit;
 struct ClientApp;
 
@@ -39,6 +41,12 @@ struct ClientAppInitSettings
 
 struct ClientApp
 {
+    struct GameEntry
+    {
+        ClientGame* m_game;
+        Allocator* m_allocator;
+    };
+
     enum VTableSlot
     {
         eVTS_Destructor,
@@ -97,7 +105,7 @@ struct ClientApp
     int32_t m_siteConfigStatus;
     bool m_attemptLoginOnSiteConfigLoad;
     int32_t m_tlsIndex;
-    void* m_games;
+    Vector<GameEntry*>* m_games;
     GameId m_nextGameId;
     bool m_autologin;
     PrototypeDataRef m_missionLogSelectedMission;   // UMarvelGFxGameUI::GetMissionLogSelectedMission()

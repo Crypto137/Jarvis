@@ -1,0 +1,91 @@
+#pragma once
+
+#include <cstdint>
+
+#include "Gazillion/Core/CommandLineArgs.h"
+#include "Gazillion/Core/Collections/HashMap.h"
+#include "Gazillion/Core/String/String.h"
+#include "Gazillion/Core/System/Random.h"
+#include "Gazillion/Core/System/Time.h"
+#include "Gazillion/Game/Type/GameType.h"
+
+namespace Gazillion
+{
+
+struct GameDatabase;
+struct EntityManager;
+struct RegionManager;
+struct GuildManager;
+struct EventScheduler;
+struct AdminCommandManager;
+struct GameNotificationManager;
+struct GameDialogManager;
+struct ArchiveMessageHandler;
+
+struct GameSettings
+{
+    uint32_t flags;
+    GameDatabase* gameDatabase;
+    uint32_t seed;
+    TimeSpan fixedTimeBetweenUpdates;
+    CommandLineArgs commandLine;
+};
+
+struct Game
+{
+    void** __vftable /*VFT*/;
+    uint32_t m_status;
+    uint32_t m_flags;
+    TimeSpan m_fixedTimeBetweenUpdates;
+    FixedQuantumGameTime m_fixedQuantumGameTime;
+    TimeSpan m_startTime;
+    TimeSpan m_currentGameTime;
+    uint32_t m_currentFrame;
+    GameId m_gameId;
+    Random m_random;
+    bool m_isConsoleUI;
+    Allocator* m_gameAllocator;
+#if GAME_VERSION >= 53
+    String m_emptyString;
+#endif
+    GameDatabase* m_gameDatabase;
+    EntityManager* m_entityManager;
+    RegionManager* m_regionManager;
+    GuildManager* m_guildManager;
+    EventScheduler* m_gameEventScheduler;
+    char m_eventGroup[16];
+    AdminCommandManager* m_adminCommandManager;
+    GameNotificationManager* m_gameNotificationManager;
+    GameDialogManager* m_gameDialogManager;
+    bool m_debugging;
+    uint32_t m_state;
+    char m_sharedAutoBuffer[24];
+    ReplicationId m_currentRepId;
+    HashMap<ReplicationId, ArchiveMessageHandler*> m_messageHandlerHash;
+    char m_tlsContext[48];
+    uint64_t field198;
+    uint64_t field1A0;
+    uint64_t field1A8;
+    const char* m_debugString;
+    bool m_characterSelectV2Enabled;
+    bool m_communityNewsV2Enabled;
+    bool m_newPlayerExperienceEnabled;
+    int32_t m_serverTimeOffsetUTC;
+    bool m_useServerTimeOffset;
+#if GAME_VERSION >= 52
+    bool m_isDifficultySliderEnabled;
+#endif
+    bool m_missionTrackerV2Enabled;
+    bool m_giftingEnabled;
+    int32_t m_giftingAccountAgeInDaysRequired;
+    int32_t m_giftingAvatarLevelRequired;
+    int32_t m_giftingLoginCountRequired;
+#if GAME_VERSION >= 52
+    bool m_infinitySystemEnabled;
+#endif
+    int32_t m_chatBanVoteAccountAgeInDaysRequired;
+    int32_t m_chatBanVoteAvatarLevelRequired;
+    int32_t m_chatBanVoteLoginCountRequired;
+};
+
+}  // namespace Gazillion
