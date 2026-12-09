@@ -1,5 +1,3 @@
-#include "GUI/Tabs/XmlConfig.h"
-
 #include <imgui.h>
 
 #include "Gazillion/ClientGame/ClientApp.h"

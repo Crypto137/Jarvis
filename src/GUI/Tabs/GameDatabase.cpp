@@ -1,5 +1,3 @@
-#include "GUI/Tabs/GameDatabase.h"
-
 #include <imgui.h>
 
 #include "Gazillion/Game/GameDatabase/GameDatabasePaths.h"

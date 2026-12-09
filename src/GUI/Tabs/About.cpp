@@ -1,5 +1,3 @@
-#include "GUI/Tabs/About.h"
-
 #include <imgui.h>
 
 namespace Jarvis::GuiTabs::About

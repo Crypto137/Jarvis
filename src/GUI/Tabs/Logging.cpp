@@ -1,5 +1,3 @@
-#include "GUI/Tabs/Logging.h"
-
 #include <imgui.h>
 
 #include "Gazillion/Core/Tracing/Tracing.h"
