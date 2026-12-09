@@ -64,45 +64,6 @@ bool DetectVersionInfo()
     return true;
 }
 
-void InitMinHook()
-{
-    assert(s_versionInfo);
-
-    if (MH_Initialize() != MH_OK)
-        return;
-
-    if (s_versionInfo->addresses.GetSiteConfigFromWeb)
-    {
-        void* getSiteConfigFromWeb = HookUtils::GetPointer<void>(s_versionInfo->addresses.GetSiteConfigFromWeb);
-        MH_CreateHook(getSiteConfigFromWeb, &ClientAppWrapper::GetSiteConfigFromWeb, reinterpret_cast<void**>(&ClientAppWrapper::g_GetSiteConfigFromWebOriginal));
-    }
-
-    if (s_versionInfo->addresses.PakFileSystem_Configure)
-    {
-        void* pakFileSystemConfigure = HookUtils::GetPointer<void>(s_versionInfo->addresses.PakFileSystem_Configure);
-        MH_CreateHook(pakFileSystemConfigure, &PakFileSystemWrapper::PakFileSystem_Configure, reinterpret_cast<void**>(&PakFileSystemWrapper::g_PakFileSystem_Configure));
-    }
-
-    if (s_versionInfo->addresses.PakFileSystem_LoadFromPak)
-    {
-        void* pakFileSystemLoadFromPak = HookUtils::GetPointer<void>(s_versionInfo->addresses.PakFileSystem_LoadFromPak);
-        MH_CreateHook(pakFileSystemLoadFromPak, &PakFileSystemWrapper::PakFileSystem_LoadFromPak, reinterpret_cast<void**>(&PakFileSystemWrapper::g_PakFileSystem_LoadFromPak));
-    }
-    
-    MH_EnableHook(MH_ALL_HOOKS);
-    s_minHookEnabled = true;
-}
-
-void ShutdownMinHook()
-{
-    if (!s_minHookEnabled)
-        return;
-
-    MH_DisableHook(MH_ALL_HOOKS);
-    MH_Uninitialize();
-    s_minHookEnabled = false;
-}
-
 void InitPointers()
 {
     assert(s_versionInfo);
@@ -119,22 +80,45 @@ void InitPointers()
     Gazillion::s_clientApp = HookUtils::GetPointer<Gazillion::ClientApp*>(s_versionInfo->addresses.s_clientApp);
     Gazillion::Core::s_singleton = HookUtils::GetPointer<Gazillion::Core*>(s_versionInfo->addresses.Core_s_singleton);
     Gazillion::GameDatabasePaths::s_singleton = HookUtils::GetPointer<Gazillion::GameDatabasePaths*>(s_versionInfo->addresses.GameDatabasePaths_s_singleton);
-
-    Jarvis::PakFileSystemWrapper::g_PakFileSystem_GetModTime =
-        static_cast<Gazillion::PakFileSystem::GetModTimeFn>(HookUtils::GetPointer(s_versionInfo->addresses.PakFileSystem_GetModTime));
 }
 
 void InitClientAppWrapper()
 {
     assert(s_versionInfo);
 
-    if (!s_versionInfo->addresses.UnrealClientApp_vtable)
-        return;
+    if (s_versionInfo->addresses.UnrealClientApp_vtable)
+    {
+        void** vtable = HookUtils::GetPointer<void*>(s_versionInfo->addresses.UnrealClientApp_vtable);
+        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Initialize], &ClientAppWrapper::Initialize, &ClientAppWrapper::g_InitializeOriginal);
+        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Shutdown], &ClientAppWrapper::Shutdown, &ClientAppWrapper::g_ShutdownOriginal);
+        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Tick], &ClientAppWrapper::Tick, &ClientAppWrapper::g_TickOriginal);
+    }
 
-    void** vtable = HookUtils::GetPointer<void*>(s_versionInfo->addresses.UnrealClientApp_vtable);
-    HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Initialize], &ClientAppWrapper::Initialize, &ClientAppWrapper::g_InitializeOriginal);
-    HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Shutdown], &ClientAppWrapper::Shutdown, &ClientAppWrapper::g_ShutdownOriginal);
-    HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Tick], &ClientAppWrapper::Tick, &ClientAppWrapper::g_TickOriginal);
+    if (s_versionInfo->addresses.GetSiteConfigFromWeb)
+    {
+        void* getSiteConfigFromWeb = HookUtils::GetPointer<void>(s_versionInfo->addresses.GetSiteConfigFromWeb);
+        HookUtils::CreateDetour(getSiteConfigFromWeb, &ClientAppWrapper::GetSiteConfigFromWeb, &ClientAppWrapper::g_GetSiteConfigFromWebOriginal);
+    }
+}
+
+void InitPakFileSystemWrapper()
+{
+    assert(s_versionInfo);
+
+    if (s_versionInfo->addresses.PakFileSystem_Configure)
+    {
+        void* pakFileSystemConfigure = HookUtils::GetPointer<void>(s_versionInfo->addresses.PakFileSystem_Configure);
+        HookUtils::CreateDetour(pakFileSystemConfigure, &PakFileSystemWrapper::PakFileSystem_Configure, &PakFileSystemWrapper::g_PakFileSystem_Configure);
+    }
+
+    if (s_versionInfo->addresses.PakFileSystem_LoadFromPak)
+    {
+        void* pakFileSystemLoadFromPak = HookUtils::GetPointer<void>(s_versionInfo->addresses.PakFileSystem_LoadFromPak);
+        HookUtils::CreateDetour(pakFileSystemLoadFromPak, &PakFileSystemWrapper::PakFileSystem_LoadFromPak, &PakFileSystemWrapper::g_PakFileSystem_LoadFromPak);
+    }
+
+    Jarvis::PakFileSystemWrapper::g_PakFileSystem_GetModTime =
+        static_cast<Gazillion::PakFileSystem::GetModTimeFn>(HookUtils::GetPointer(s_versionInfo->addresses.PakFileSystem_GetModTime));
 }
 
 void InitWinApiWrapper()
@@ -166,7 +150,7 @@ void InitGui()
     GuiTabs::Initialize(settings);
 }
 
-void PollDevice()
+void UpdateImGuiBridge()
 {
     assert(s_versionInfo);
 
@@ -215,7 +199,7 @@ DWORD WINAPI HookThread(LPVOID)
     // The device doesn't exist yet at startup, and may be recreated later.
     while (s_running)
     {
-        PollDevice();
+        UpdateImGuiBridge();
         Sleep(500);
     }
 
@@ -233,12 +217,17 @@ void Init()
     if (!DetectVersionInfo())
         return;
 
-    InitMinHook();
+    if (MH_Initialize() == MH_OK)
+        s_minHookEnabled = true;
 
     InitPointers();
     InitClientAppWrapper();
+    InitPakFileSystemWrapper();
     InitWinApiWrapper();
     InitGui();
+
+    if (s_minHookEnabled)
+        MH_EnableHook(MH_ALL_HOOKS);
 
     s_running = true;
 
@@ -253,7 +242,12 @@ void Shutdown()
     if (!running)
         return;
 
-    ShutdownMinHook();
+    if (s_minHookEnabled)
+    {
+        MH_DisableHook(MH_ALL_HOOKS);
+        MH_Uninitialize();
+        s_minHookEnabled = false;
+    }
 }
 
 }  // namespace Jarvis

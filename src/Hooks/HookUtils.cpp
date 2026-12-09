@@ -24,19 +24,19 @@ bool Read(const void* address, void* out, size_t size)
     return bytesRead == size;
 }
 
-void Patch(void** slot, void* hook, void** original)
+void Patch(void** target, void* hook, void** original)
 {
     DWORD oldProtection = 0;
 
-    if (!VirtualProtect(slot, sizeof(void*), PAGE_READWRITE, &oldProtection))
+    if (!VirtualProtect(target, sizeof(void*), PAGE_READWRITE, &oldProtection))
         return;
 
     // Saved before the swap, so the hook can never run with a null original.
-    *original = *slot;
+    *original = *target;
 
-    InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(slot), hook);
+    InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(target), hook);
 
-    VirtualProtect(slot, sizeof(void*), oldProtection, &oldProtection);
+    VirtualProtect(target, sizeof(void*), oldProtection, &oldProtection);
 }
 
 }  // namespace Jarvis::HookUtils
