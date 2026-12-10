@@ -86,6 +86,14 @@ struct Game
     int32_t m_chatBanVoteAccountAgeInDaysRequired;
     int32_t m_chatBanVoteAvatarLevelRequired;
     int32_t m_chatBanVoteLoginCountRequired;
+#if GAME_VERSION >= 52
+    bool m_orbisTrophiesEnabled;
+    bool m_omegaMissionsEnabled;
+#endif
+#if GAME_VERSION >= 53
+    bool m_dingoAchievementsEnabled;
+    bool m_metaGamePanelV2Enabled;
+#endif
 };
 
 }  // namespace Gazillion

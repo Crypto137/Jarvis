@@ -15,6 +15,7 @@ struct SiteConfig;
 struct ClientGame;
 struct ClientAppSettingsPostCoreInit;
 struct ClientApp;
+struct LiveTuningData;
 
 inline ClientApp** s_clientApp = nullptr;
 
@@ -119,7 +120,7 @@ struct ClientApp
     uint64_t m_tickCount;
     void* m_onlineSubsystemAdapter; 
 #if GAME_VERSION >= 52
-    void* m_liveTuningData;
+    LiveTuningData* m_liveTuningData;
     bool m_isConsoleUI;
     bool m_isConsole;
     uint64_t fieldD0;
