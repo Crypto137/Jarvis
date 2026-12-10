@@ -6,12 +6,15 @@
 #include "Gazillion/Core/Collections/Map.h"
 #include "Gazillion/Core/Collections/Vector.h"
 #include "Gazillion/Core/EventScheduler/Event.h"
+#include "Gazillion/Core/EventScheduler/EventScheduler.h"
 #include "Gazillion/Core/String/String.h"
 #include "Gazillion/Core/System/Time.h"
 #include "Gazillion/Game/Game.h"
 #include "Gazillion/Game/GameDatabase/LiveTuningManager.h"
 #include "Gazillion/Game/Property/PropertyChangeWatcher.h"
 #include "Gazillion/Game/Type/GameType.h"
+#include "Gazillion/ProtocolsNative/AuthMessages.h"
+#include "Gazillion/ProtocolsNative/CommonMessages.h"
 
 namespace Gazillion
 {
@@ -31,12 +34,26 @@ struct LocalPlayer;
 struct AudioManager;
 struct OverwolfManager;
 struct ClientUIEventManager;
+struct InteractionDialog;
 struct CatalogManager;
 struct ConsoleCatalogManager;
 struct ChatCommandManager;
 struct LoadingScreenManager;
 struct ThreadDispatcher;
 struct PropertyCollection;
+
+enum BugSubmissionResultType
+{
+    BugSubmitFailed,
+    BugSubmitSuccess,
+    BugSubmitDescriptionNeeded,
+};
+
+struct BugSubmissionResult
+{
+    bool flag0;
+    BugSubmissionResultType type;
+};
 
 struct ClientGameSettings : GameSettings
 {
@@ -45,7 +62,7 @@ struct ClientGameSettings : GameSettings
     bool isConsoleUI;
     bool noCatalog;
     bool isConsole;
-    bool flag2443;
+    bool voiceChatEnabled;
 #endif
 };
 
@@ -54,36 +71,32 @@ struct ClientGame : Game
     using LeaderboardMapKey = std::pair<PrototypeGuid, uint64_t>;
 
 #if GAME_VERSION >= 53
-    event1<bool> eventv53;
+    event1<bool> LoadingStateChange;                    // AudioManager::OnLoadingStateChange()
 #endif
-    event1<Player> event1E0;
-    event1<Player> event208;
-    event1<Player> event230;
+    event1<Player> PlayerEnteredGame;                   // CMetaGame::OnPlayerEnteredGame()
+    event1<Player> PlayerLeftGame;                      // CMetaGame::OnPlayerLeftGame()
+    event1<Player> PlayerSwitchedAvatar;                // CMetaGame::OnPlayerSwitchedAvatar()
 #if GAME_VERSION >= 52
-    event1<Avatar> event268;
-    event1<Avatar> event290;
-    event1<Avatar> event2B8;
-    event1<Avatar> event2E0;
-    event1<CCommunityMember> event308;
-    event1<CParty> event330;
-    event1<MissionObjectiveUpdatedGameEvent> event358;
-    event1<EntityConditionGameEvent> event380;
+    event1<Avatar> AvatarEnteredGame;
+    event1<Avatar> AvatarLeftGame;
+    event1<Avatar> AvatarEquippedPower;
+    event1<Avatar> AvatarUnequippedPower;
+    event1<CCommunityMember> CommunityMemberChanged;    // ClientVoiceChatManager::onCommunityMemberChanged()
+    event1<CParty> PartyChanged;                        // ClientVoiceChatManager::onPartyChanged()
+    event1<MissionObjectiveUpdatedGameEvent> MissionObjectiveUpdated;
+    event1<EntityConditionGameEvent> EntityCondition;
 #endif
 
     GameConnectionManager* m_remoteServerManager;   // 0x410
     ClientGameAdapter* m_gameAdapter;
     LoginManager* m_loginManager;
-#if GAME_VERSION >= 53
-    char m_authTicket[224];     // protobuf
-#else
-    char m_authTicket[200];     // protobuf
-#endif
+    AuthTicket m_authTicket;
 #if GAME_VERSION >= 52
-    uint32_t field488;
-    String field490;
+    uint32_t m_loginFailureCode;
+    String m_loginErrorMessage;
 #endif
-    int m_disconnectReason;
-    bool flag33C;
+    uint32_t m_disconnectReason;
+    bool m_wasShutdown;
 #if GAME_VERSION >= 53
     bool m_isLoading;
     PrototypeDataRef m_loadingScreenRef;
@@ -94,17 +107,17 @@ struct ClientGame : Game
     OverwolfManager* m_overwolfManager;
     char m_connectionManagers[144];
     ClientUIEventManager* m_uiEventManager;
-    int64_t field420;
+    InteractionDialog* m_interactionDialog;
     CParty* m_localPlayerParty;
-    bool flag430;
+    bool m_cachedGlobalInGameAssets;
 #if GAME_VERSION >= 53
     DbGuid m_localPlayerDbGuid;
 #endif
     GameId m_currentServerGameId;
-    int64_t field440;
-    bool flag448;
+    BugSubmissionResult m_bugSubmissionResult;
+    bool m_bugSubmissionResultPending;
     bool m_playerRequestedQuit;
-    bool flag44A;
+    bool m_loginFlag;           // Set to false in ClientGame::BeginLogin()
     bool m_hasTimeSync;
     bool m_suppressPartyEvents;
     bool m_skipCinematics;
@@ -117,7 +130,7 @@ struct ClientGame : Game
 #endif
     ChatCommandManager* m_chatCommandManager;
     LoadingScreenManager* m_loadingScreenManager;
-    int64_t m_time460;
+    int64_t m_playerInputTime;  // Set in ClientGame::OnAnyPlayerInput(), used in ClientGame::IsPlayerIdle() to disconnect idle players
     ThreadDispatcher* m_threadDispatcher;
     bool m_achievementsEnabled;
     bool m_leaderboardsEnabled;
@@ -128,7 +141,7 @@ struct ClientGame : Game
 #if GAME_VERSION >= 52
     int32_t m_serverPlatformType;
 #endif
-    Map<LeaderboardMapKey, void> m_cachedLeaderboardReports;    // TValue is LeaderboardReport protobuf
+    Map<LeaderboardMapKey, LeaderboardReport> m_cachedLeaderboardReports;
     Map<LeaderboardMapKey, TimeSpan> m_leaderboardScoreUpdateTimestamps;
 #if GAME_VERSION <= 48
     LiveTuningData m_liveTuningData;
@@ -148,7 +161,7 @@ struct ClientGame : Game
 #endif
     DateTime m_lastDisplayedAchievementCompletedDate;
     Vector<uint32_t> m_achievementsToSendDataUpdateToUI;        // AchievementId
-    char eventGroup7D8[16];
+    GameEventScheduler::EventGroup m_eventGroup;
     char m_gracefulQuitTimeoutEvent[24];
 #if GAME_VERSION >= 52
     void* m_voiceChatManager[2];    // shared_ptr
