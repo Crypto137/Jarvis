@@ -21,4 +21,6 @@ struct ConfigurableDebugPolicy : IDebugPolicy
     bool m_onAssertFailShouldAssert;
 };
 
+static_assert(sizeof(ConfigurableDebugPolicy) == 16);
+
 }  // namespace Gazillion

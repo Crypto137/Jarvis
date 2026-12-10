@@ -9,4 +9,6 @@ struct FileLine
     unsigned int m_line;
 };
 
+static_assert(sizeof(FileLine) == 16);
+
 }  // namespace Gazillion

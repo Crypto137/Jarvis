@@ -40,6 +40,8 @@ struct ClientAppInitSettings
 #endif
 };
 
+static_assert(sizeof(ClientAppInitSettings) == 10296);
+
 struct ClientApp
 {
     struct GameEntry
@@ -127,5 +129,11 @@ struct ClientApp
     uint64_t fieldD8;
 #endif
 };
+
+#if GAME_VERSION == 48
+static_assert(sizeof(ClientApp) == 192);
+#elif GAME_VERSION >= 52
+static_assert(sizeof(ClientApp) == 224);
+#endif
 
 }  // namespace Gazillion

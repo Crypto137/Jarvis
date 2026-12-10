@@ -13,4 +13,6 @@ struct event1
     int count;
 };
 
+static_assert(sizeof(event1<void>) == 40);
+
 }  // namespace Gazillion

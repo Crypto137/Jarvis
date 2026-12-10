@@ -13,4 +13,6 @@ struct AllocatorSTL
     FileLine m_fileLine;
 };
 
+static_assert(sizeof(AllocatorSTL<char>) == 24);
+
 }  // namespace Gazillion

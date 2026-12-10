@@ -31,6 +31,8 @@ struct GameSettings
     CommandLineArgs commandLine;
 };
 
+static_assert(sizeof(GameSettings) == 9272);
+
 struct Game
 {
     void** __vftable /*VFT*/;
@@ -95,5 +97,13 @@ struct Game
     bool m_metaGamePanelV2Enabled;
 #endif
 };
+
+#if GAME_VERSION == 48
+static_assert(sizeof(Game) == 480);
+#elif GAME_VERSION == 52
+static_assert(sizeof(Game) == 488);
+#elif GAME_VERSION == 53
+static_assert(sizeof(Game) == 560);
+#endif
 
 }  // namespace Gazillion

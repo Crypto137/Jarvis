@@ -10,6 +10,8 @@ struct EventScheduler
     {
         char m_eventList[16];
     };
+
+    static_assert(sizeof(EventGroup) == 16);
 };
 
 using GameEventScheduler = EventScheduler;

@@ -31,4 +31,6 @@ struct Allocator
     char m_name[32];
 };
 
+static_assert(sizeof(Allocator) == 56);
+
 }  // namespace Gazillion

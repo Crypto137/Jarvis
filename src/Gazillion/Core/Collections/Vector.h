@@ -30,4 +30,6 @@ struct Vector
 #endif
 };
 
+static_assert(sizeof(Vector<int>) == 48);
+
 }  // namespace Gazillion

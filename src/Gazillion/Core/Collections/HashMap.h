@@ -20,4 +20,6 @@ struct HashMap
     void* field58;
 };
 
+static_assert(sizeof(HashMap<int, int>) == 96);
+
 }  // namespace Gazillion

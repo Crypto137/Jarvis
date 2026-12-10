@@ -99,4 +99,12 @@ struct SiteConfig : ConfigurationBase
     SiteConfigError m_error;
 };
 
+#if GAME_VERSION == 48
+static_assert(sizeof(SiteConfig) == 11712);
+#elif GAME_VERSION == 52
+static_assert(sizeof(SiteConfig) == 11784);
+#elif GAME_VERSION == 53
+static_assert(sizeof(SiteConfig) == 12080);
+#endif
+
 }  // namespace Gazillion

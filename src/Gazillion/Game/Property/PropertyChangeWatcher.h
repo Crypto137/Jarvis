@@ -20,4 +20,6 @@ struct PropertyChangeWatcherCallback : PropertyChangeWatcher
     T* m_eventTarget;
 };
 
+static_assert(sizeof(PropertyChangeWatcherCallback<void>) == 24);
+
 }  // namespace Gazillion

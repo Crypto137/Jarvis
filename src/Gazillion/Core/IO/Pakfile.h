@@ -19,6 +19,8 @@ struct PakFileConfigurationSetting
     bool flag;  // false for mu_cdata.sip, true for Calligraphy.sip
 };
 
+static_assert(sizeof(PakFileConfigurationSetting) == 16);
+
 struct PakFile
 {
     struct PakEntry
@@ -39,6 +41,8 @@ struct PakFile
     CriticalSection m_criticalSection;
 };
 
+static_assert(sizeof(PakFile) == 232);
+
 struct PakFileSystem
 {
     using ConfigureFn = bool (__fastcall *)(PakFileSystem* pakFileSystem, Vector<PakFileConfigurationSetting*>& settings, bool maxLoad);
@@ -52,5 +56,7 @@ struct PakFileSystem
     bool flag61;
     HashMap<void*, void*> m_hashMap;
 };
+
+static_assert(sizeof(PakFileSystem) == 200);
 
 }  // namespace Gazillion

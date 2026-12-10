@@ -70,4 +70,12 @@ struct ClientAppSettingsPostCoreInit : ConfigurationBase
     CommandLineArgs m_commandLine;
 };
 
+#if GAME_VERSION == 48
+static_assert(sizeof(ClientAppSettingsPostCoreInit) == 10824);
+#elif GAME_VERSION == 52
+static_assert(sizeof(ClientAppSettingsPostCoreInit) == 10832);
+#elif GAME_VERSION == 53
+static_assert(sizeof(ClientAppSettingsPostCoreInit) == 10904);
+#endif
+
 }  // Gazillion

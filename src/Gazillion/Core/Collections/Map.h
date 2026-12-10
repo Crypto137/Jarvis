@@ -13,4 +13,6 @@ struct Map
     AllocatorSTL<char> allocator;
 };
 
+static_assert(sizeof(Map<int, int>) == 40);
+
 }  // namespace Gazillion

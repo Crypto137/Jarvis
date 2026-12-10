@@ -76,4 +76,6 @@ struct StringT
 
 using String = StringT<AllocatorSTL<char>>;
 
+static_assert(sizeof(String) == 72);
+
 }  // namespace Gazillion

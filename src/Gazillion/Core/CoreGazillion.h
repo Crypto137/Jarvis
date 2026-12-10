@@ -29,6 +29,8 @@ struct CoreSettings
     int flag245C;
 };
 
+static_assert(sizeof(CoreSettings) == 9312);
+
 struct Core
 {
     inline static Core** s_singleton;
@@ -67,5 +69,13 @@ struct Core
     void* m_reportUploadForm;
     bool m_shutdown;
 };
+
+#if GAME_VERSION == 48
+static_assert(sizeof(Core) == 144);
+#elif GAME_VERSION == 52
+static_assert(sizeof(Core) == 152);
+#elif GAME_VERSION == 53
+static_assert(sizeof(Core) == 160);
+#endif
 
 }  // namespace Gazillion

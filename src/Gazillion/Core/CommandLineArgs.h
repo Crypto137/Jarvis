@@ -28,4 +28,6 @@ private:
     size_t m_numOptions;
 };
 
+static_assert(sizeof(CommandLineArgs) == 9232);
+
 }  // namespace Gazillion

@@ -13,4 +13,6 @@ struct ConfigurationBase
     String m_name;
 };
 
+static_assert(sizeof(ConfigurationBase) == 80);
+
 }  // namespace Gazillion

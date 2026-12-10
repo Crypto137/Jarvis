@@ -30,4 +30,6 @@ struct GameDatabasePaths
     Allocator* m_allocator;
 };
 
+static_assert(sizeof(GameDatabasePaths) == 464);
+
 }  // namespace Gazillion
