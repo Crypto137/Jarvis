@@ -20,6 +20,7 @@
 #include "Hooks/HookUtils.h"
 #include "Hooks/ImGuiBridge.h"
 #include "Hooks/PakFileSystemWrapper.h"
+#include "Hooks/UnrealWrapper.h"
 #include "Hooks/VersionInfo.h"
 #include "Hooks/WinApiWrapper.h"
 
@@ -124,6 +125,17 @@ void InitPakFileSystemWrapper()
         static_cast<Gazillion::PakFileSystem::GetModTimeFn>(HookUtils::GetPointer(s_versionInfo->addresses.PakFileSystem_GetModTime));
 }
 
+void InitUnrealWrapper()
+{
+    assert(s_versionInfo);
+
+    if (s_versionInfo->addresses.UMarvelGFxFrontEnd_GetResolutionOptions)
+    {
+        void* getResolutionOptions = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFrontEnd_GetResolutionOptions);
+        HookUtils::CreateDetour(getResolutionOptions, &UnrealWrapper::UMarvelGFxFrontEnd_GetResolutionOptions, &UnrealWrapper::g_UMarvelGFxFrontEnd_GetResolutionOptionsOriginal);
+    }
+}
+
 void InitWinApiWrapper()
 {
     assert(s_versionInfo);
@@ -214,6 +226,7 @@ void Init()
     InitPointers();
     InitClientAppWrapper();
     InitPakFileSystemWrapper();
+    InitUnrealWrapper();
     InitWinApiWrapper();
     
     GuiTabs::Initialize();

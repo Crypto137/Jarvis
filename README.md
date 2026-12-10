@@ -14,10 +14,12 @@ This project is currently very early in development and is intended to be used p
 
 ## Features
 
-- Overriding game data in pak (`.sip`) archives without modifying the original files via the new `-patchpak` launch argument.
+- Game data in pak (`.sip`) archives can now be overriden without modifying the original files via the new `-patchpak` launch argument.
 
-- Restoration of `-authserver`, `-authserverport`, and `-authurl` launch arguments, which allow direct connection to a game server without a reverse proxy.
+- Restored `-authserver`, `-authserverport`, and `-authurl` launch arguments, which can be used to directly connect to a game server without a reverse proxy.
 
-- A Dear ImGui based configuration menu, toggleable via the `F8` key.
+- Enabled resolution selection up to 8K via the in-game options menu.
+
+- Added a Dear ImGui based configuration menu, toggleable via the `F8` key.
 
 - Various bug fixes.

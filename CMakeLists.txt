@@ -27,6 +27,7 @@ add_library(jarvis SHARED
   src/Hooks/HookUtils.cpp
   src/Hooks/ImGuiBridge.cpp
   src/Hooks/PakFileSystemWrapper.cpp
+  src/Hooks/UnrealWrapper.cpp
   src/Hooks/VersionInfo.cpp
   src/Hooks/WinApiWrapper.cpp
   ${IMGUI_DIR}/imgui.cpp

@@ -36,6 +36,9 @@ struct VersionInfoAddresses
     uint64_t PakFileSystem_LoadFromPak;
     uint64_t GameDatabasePaths_s_singleton;
 
+    // Unreal
+    uint64_t UMarvelGFxFrontEnd_GetResolutionOptions;
+
     // Windows API call fixes
     uint64_t CryptImportKey;                // Encryption fix for legacy versions of Wine
     uint64_t SetUnhandledExceptionFilter;   // Crash dump fix for 1.41-1.48
