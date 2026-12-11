@@ -134,6 +134,19 @@ void InitUnrealWrapper()
         void* getResolutionOptions = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFrontEnd_GetResolutionOptions);
         HookUtils::CreateDetour(getResolutionOptions, &UnrealWrapper::UMarvelGFxFrontEnd_GetResolutionOptions, &UnrealWrapper::g_UMarvelGFxFrontEnd_GetResolutionOptionsOriginal);
     }
+
+#if GAME_VERSION == 48
+    // TODO: add addresses to VersionInfo
+    {
+        void* getViewportSize = HookUtils::GetPointer<void>(0x140CAD4C0 - 0x140000000);
+        HookUtils::CreateDetour(getViewportSize, &UnrealWrapper::UGameViewportClient_GetViewportSize, &UnrealWrapper::g_UGameViewportClient_GetViewportSizeOriginal);
+    }
+
+    {
+        void* ptr = HookUtils::GetPointer<void>(0x14005D290 - 0x140000000);
+        HookUtils::CreateDetour(ptr, &UnrealWrapper::Scaleform_GFx_MovieImpl_SetViewport, &UnrealWrapper::g_Scaleform_GFx_MovieImpl_SetViewportOriginal);
+    }
+#endif
 }
 
 void InitWinApiWrapper()
