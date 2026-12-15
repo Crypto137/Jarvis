@@ -13,28 +13,18 @@ void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMar
     // We patch these values here in the video settings object here before they
     // get passed to the UI code.
 
-#if GAME_VERSION == 48
-    constexpr size_t ResolutionMinMaxOffset = 368;
-#elif GAME_VERSION == 52
-    constexpr size_t ResolutionMinMaxOffset = 628;
-#elif GAME_VERSION == 53
-    constexpr size_t ResolutionMinMaxOffset = 632;
-#else
+    /*
     // quick and dirty way to find offsets for unknown versions
-    constexpr size_t ResolutionMinMaxOffset = 0;
     for (int i = 0; i < 512; ++i)
     {
         float value = static_cast<float*>(videoSettings)[i];
         Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "[%d] = %f", i, value);
     }
     return;
-#endif
+    */
 
-    float* resolutionMinMax = reinterpret_cast<float*>(reinterpret_cast<char*>(videoSettings) + ResolutionMinMaxOffset);
-    //resolutionMinMax[0] = 1152.0f;  // min x, default 1152
-    //resolutionMinMax[1] = 768.0f;   // min y, default 768
-    resolutionMinMax[2] = 7680.0f;    // max x, default 2560
-    resolutionMinMax[3] = 4320.0f;    // max y, default 1600
+    videoSettings->m_resolutionMax.x = 7680.0f;
+    videoSettings->m_resolutionMax.y = 4320.0f;
 
     g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal(videoSettings, result);
 }
