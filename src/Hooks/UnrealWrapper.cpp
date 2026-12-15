@@ -29,14 +29,32 @@ void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMar
     g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal(videoSettings, result);
 }
 
+FVector2D* __fastcall UGameViewportClient_GetMousePosition(UGameViewportClient* gameViewportClient, FVector2D* result)
+{
+    g_UGameViewportClient_GetMousePositionOriginal(gameViewportClient, result);
+
+    // Translate mouse position down to 1080p if we are currently doing UI upscaling.
+    // This fixes input for CEF panels, like the MTX store home tab.
+    FVector2D viewportSize{};
+    g_UGameViewportClient_GetViewportSizeOriginal(gameViewportClient, &viewportSize);
+
+    if (viewportSize.y > kMaxUIHeight)
+    {
+        float factor = viewportSize.y / kMaxUIHeight;
+        result->x /= factor;
+        result->y /= factor;
+    }
+
+    return result;
+}
+
 void __fastcall UGameViewportClient_GetViewportSize(UGameViewportClient* gameViewportClient, FVector2D* result)
 {
     g_UGameViewportClient_GetViewportSizeOriginal(gameViewportClient, result);
 
-    // Limit layout to a vertical resolution of 1080.
-    // At higher resolutions it means the UI is going to be placed in a 1080p box in the middle of the screen.
-    // FIXME: This has various side effects, including breaking overhead bars and offscreen indicators.
-    // Not sure yet what is the most appropriate way to handle these problems.
+    // UI layout scripts call UGameViewportClient::GetViewportSize() to get boundaries for positioning panels/widgets.
+    // Here we cap vertical resolution at 1080p to limit UI to a box in the middle of the screen that will get scaled
+    // up in Scaleform::GFx::MovieImpl::SetViewport() if necessary.
     float& x = result->x;
     float& y = result->y;
 

@@ -38,6 +38,7 @@ struct VersionInfoAddresses
 
     // Unreal
     uint64_t UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution;
+    uint64_t UGameViewportClient_GetMousePosition;
     uint64_t UGameViewportClient_GetViewportSize;
     uint64_t Scaleform_GFx_MovieImpl_SetViewport;
 

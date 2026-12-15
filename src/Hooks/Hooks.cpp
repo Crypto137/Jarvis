@@ -131,15 +131,35 @@ void InitUnrealWrapper()
 
     void* getOptionValuesResolution = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution);
     if (getOptionValuesResolution)
-        HookUtils::CreateDetour(getOptionValuesResolution, &UnrealWrapper::UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution, &UnrealWrapper::g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal);
+    {
+        HookUtils::CreateDetour(getOptionValuesResolution,
+            &UnrealWrapper::UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution,
+            &UnrealWrapper::g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal);
+    }
+
+    void* getMousePosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetMousePosition);
+    if (getMousePosition)
+    {
+        HookUtils::CreateDetour(getMousePosition,
+            &UnrealWrapper::UGameViewportClient_GetMousePosition,
+            &UnrealWrapper::g_UGameViewportClient_GetMousePositionOriginal);
+    }
 
     void* getViewportSize = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetViewportSize);
     if (getViewportSize)
-        HookUtils::CreateDetour(getViewportSize, &UnrealWrapper::UGameViewportClient_GetViewportSize, &UnrealWrapper::g_UGameViewportClient_GetViewportSizeOriginal);
+    {
+        HookUtils::CreateDetour(getViewportSize,
+            &UnrealWrapper::UGameViewportClient_GetViewportSize,
+            &UnrealWrapper::g_UGameViewportClient_GetViewportSizeOriginal);
+    }
 
     void* setViewport = HookUtils::GetPointer<void>(s_versionInfo->addresses.Scaleform_GFx_MovieImpl_SetViewport);
     if (setViewport)
-        HookUtils::CreateDetour(setViewport, &UnrealWrapper::Scaleform_GFx_MovieImpl_SetViewport, &UnrealWrapper::g_Scaleform_GFx_MovieImpl_SetViewportOriginal);
+    {
+        HookUtils::CreateDetour(setViewport,
+            &UnrealWrapper::Scaleform_GFx_MovieImpl_SetViewport,
+            &UnrealWrapper::g_Scaleform_GFx_MovieImpl_SetViewportOriginal);
+    }
 }
 
 void InitWinApiWrapper()
