@@ -58,7 +58,7 @@ void __fastcall UGameViewportClient_GetViewportSize(void* gameViewportClient, fl
     }
 }
 
-void Scaleform_GFx_MovieImpl_SetViewport(void* movie, Scaleform::GFx::Viewport* viewport)
+void __fastcall Scaleform_GFx_MovieImpl_SetViewport(void* movie, Scaleform::GFx::Viewport* viewport)
 {
     // Scale the viewport to make the UI bigger (which was previously placed in the middle of the screen by UGameViewportClient_GetViewportSize()).
     if (viewport->BufferHeight > kMaxUIHeight)
