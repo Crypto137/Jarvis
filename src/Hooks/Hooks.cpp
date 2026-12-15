@@ -129,9 +129,9 @@ void InitUnrealWrapper()
 {
     assert(s_versionInfo);
 
-    void* getResolutionOptions = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFrontEnd_GetResolutionOptions);
-    if (getResolutionOptions)
-        HookUtils::CreateDetour(getResolutionOptions, &UnrealWrapper::UMarvelGFxFrontEnd_GetResolutionOptions, &UnrealWrapper::g_UMarvelGFxFrontEnd_GetResolutionOptionsOriginal);
+    void* getOptionValuesResolution = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution);
+    if (getOptionValuesResolution)
+        HookUtils::CreateDetour(getOptionValuesResolution, &UnrealWrapper::UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution, &UnrealWrapper::g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal);
 
     void* getViewportSize = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetViewportSize);
     if (getViewportSize)
