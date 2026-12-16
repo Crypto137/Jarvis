@@ -137,6 +137,14 @@ void InitUnrealWrapper()
             &UnrealWrapper::g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal);
     }
 
+    void* updateActorComponentScreenLocation = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxGameUI_UpdateActorComponentScreenLocation);
+    if (updateActorComponentScreenLocation)
+    {
+        HookUtils::CreateDetour(updateActorComponentScreenLocation,
+            &UnrealWrapper::UMarvelGFxGameUI_UpdateActorComponentScreenLocation,
+            &UnrealWrapper::g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal);
+    }
+
     void* getMousePosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetMousePosition);
     if (getMousePosition)
     {

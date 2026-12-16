@@ -30,3 +30,12 @@ static_assert(sizeof(UMarvelGFxFrontEnd_VideoSettings) == 660);
 #elif GAME_VERSION == 53
 static_assert(sizeof(UMarvelGFxFrontEnd_VideoSettings) == 664);
 #endif
+
+struct AMarvelHUD;
+struct UMarvelGFxActorComp;
+
+struct UMarvelGFxGameUI
+{
+    using UpdateActorComponentScreenLocationFn = void (__fastcall *)(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
+        UCanvas* canvas, FVector2D offset, float a6);
+};

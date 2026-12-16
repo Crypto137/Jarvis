@@ -8,12 +8,17 @@ namespace Jarvis::UnrealWrapper
 {
 
 inline UMarvelGFxFrontEnd_VideoSettings::GetOptionValues_ResolutionFn g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal = nullptr;
+inline UMarvelGFxGameUI::UpdateActorComponentScreenLocationFn g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal = nullptr;
 inline UGameViewportClient::GetMousePositionFn g_UGameViewportClient_GetMousePositionOriginal = nullptr;
 inline UGameViewportClient::GetViewportSizeFn g_UGameViewportClient_GetViewportSizeOriginal = nullptr;
 inline Scaleform::GFx::MovieImpl::SetViewportFn g_Scaleform_GFx_MovieImpl_SetViewportOriginal = nullptr;
 
 // UMarvelGFxFrontEnd_VideoSettings::GetOptionValues_Resolution
 void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMarvelGFxFrontEnd_VideoSettings* videoSettings, void* result);
+
+// UMarvelGFxGameUI::UpdateActorComponentScreenLocation
+void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
+    UCanvas* canvas, FVector2D offset, float a6);
 
 // UGameViewportClient::GetMousePosition
 FVector2D* __fastcall UGameViewportClient_GetMousePosition(UGameViewportClient* gameViewportClient, FVector2D* result);

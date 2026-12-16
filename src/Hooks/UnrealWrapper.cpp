@@ -29,6 +29,41 @@ void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMar
     g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal(videoSettings, result);
 }
 
+void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
+    UCanvas* canvas, FVector2D offset, float a6)
+{
+    // Here we temporarily scale UCanvas to make sure actor overhead bars / tooltips are correctly placed when we're scaling the UI.
+    float clipX, clipY;
+    int sizeX, sizeY;
+
+    bool translate = canvas->ClipY > kMaxUIHeight;
+
+    if (translate)
+    {
+        clipX = canvas->ClipX;
+        clipY = canvas->ClipY;
+        sizeX = canvas->SizeX;
+        sizeY = canvas->SizeY;
+
+        float factor = clipY / kMaxUIHeight;
+
+        canvas->ClipX = clipX / factor;
+        canvas->ClipY = clipY / factor;
+        canvas->SizeX = static_cast<int>(sizeX / factor);
+        canvas->SizeY = static_cast<int>(sizeY / factor);
+    }
+    
+    g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal(gameUI, hud, actorComp, canvas, offset, a6);
+
+    if (translate)
+    {
+        canvas->ClipX = clipX;
+        canvas->ClipY = clipY;
+        canvas->SizeX = sizeX;
+        canvas->SizeY = sizeY;
+    }
+}
+
 FVector2D* __fastcall UGameViewportClient_GetMousePosition(UGameViewportClient* gameViewportClient, FVector2D* result)
 {
     g_UGameViewportClient_GetMousePositionOriginal(gameViewportClient, result);
