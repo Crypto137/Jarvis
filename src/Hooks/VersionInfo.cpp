@@ -33,8 +33,10 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x140583CE0),  // PakFileSystem_GetModTime
         RVA(0x140583DB0),  // PakFileSystem_LoadFromPak
         RVA(0x142B16888),  // GameDatabasePaths_s_singleton
-        RVA(0x1413E49E0),  // GetOptionValues_Resolution
-        RVA(0x14147B520),  // UpdateActorComponentScreenLocation
+        RVA(0x1413E49E0),  // UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution
+        RVA(0x14147B520),  // UMarvelGFxGameUI_UpdateActorComponentScreenLocation
+        RVA(0x14149DC00),  // AMarvelHUD_ProjectFromGameToScreen
+        RVA(0x1414A6470),  // AMarvelHUD_UpdateScreenEdgeEntityPointers
         RVA(0x140CACD70),  // UGameViewportClient_GetMousePosition
         RVA(0x140CAD4C0),  // UGameViewportClient_GetViewportSize
         RVA(0x14005D290),  // Scaleform_GFx_MovieImpl_SetViewport
@@ -58,8 +60,10 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x140590330),  // PakFileSystem_GetModTime
         RVA(0x140590400),  // PakFileSystem_LoadFromPak
         RVA(0x142C4D4A0),  // GameDatabasePaths_s_singleton
-        RVA(0x141421B30),  // GetOptionValues_Resolution
-        RVA(0x1414C70D0),  // UpdateActorComponentScreenLocation
+        RVA(0x141421B30),  // UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution
+        RVA(0x1414C70D0),  // UMarvelGFxGameUI_UpdateActorComponentScreenLocation
+        RVA(0x1414F4D70),  // AMarvelHUD_ProjectFromGameToScreen
+        RVA(0x1414FE280),  // AMarvelHUD_UpdateScreenEdgeEntityPointers
         RVA(0x140CCDDE0),  // UGameViewportClient_GetMousePosition
         RVA(0x140CCE530),  // UGameViewportClient_GetViewportSize
         RVA(0x14005D380),  // Scaleform_GFx_MovieImpl_SetViewport
@@ -83,8 +87,10 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x14020FF00),  // PakFileSystem_GetModTime
         RVA(0x14020FFD0),  // PakFileSystem_LoadFromPak
         RVA(0x142BE8B38),  // GameDatabasePaths_s_singleton
-        RVA(0x14107FB10),  // GetOptionValues_Resolution
-        RVA(0x141142E30),  // UpdateActorComponentScreenLocation
+        RVA(0x14107FB10),  // UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution
+        RVA(0x141142E30),  // UMarvelGFxGameUI_UpdateActorComponentScreenLocation
+        0,                 // AMarvelHUD_ProjectFromGameToScreen
+        0,                 // AMarvelHUD_UpdateScreenEdgeEntityPointers
         RVA(0x14098F810),  // UGameViewportClient_GetMousePosition
         RVA(0x14098FF70),  // UGameViewportClient_GetViewportSize
         RVA(0x1418F2F60),  // Scaleform_GFx_MovieImpl_SetViewport

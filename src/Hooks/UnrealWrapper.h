@@ -9,6 +9,8 @@ namespace Jarvis::UnrealWrapper
 
 inline UMarvelGFxFrontEnd_VideoSettings::GetOptionValues_ResolutionFn g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal = nullptr;
 inline UMarvelGFxGameUI::UpdateActorComponentScreenLocationFn g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal = nullptr;
+inline AMarvelHUD::ProjectFromGameToScreenFn g_AMarvelHUD_ProjectFromGameToScreenOriginal = nullptr;
+inline AMarvelHUD::UpdateScreenEdgeEntityPointersFn g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal = nullptr;
 inline UGameViewportClient::GetMousePositionFn g_UGameViewportClient_GetMousePositionOriginal = nullptr;
 inline UGameViewportClient::GetViewportSizeFn g_UGameViewportClient_GetViewportSizeOriginal = nullptr;
 inline Scaleform::GFx::MovieImpl::SetViewportFn g_Scaleform_GFx_MovieImpl_SetViewportOriginal = nullptr;
@@ -24,6 +26,12 @@ void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGa
 void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
     UCanvas* canvas, FVector2D offset, float a6);
 #endif
+
+// AMarvelHUD::ProjectFromGameToScreen
+FVector* __fastcall AMarvelHUD_ProjectFromGameToScreen(AMarvelHUD* hud, FVector* result, FVector* worldPosition);
+
+// AMarvelHUD::UpdateScreenEdgeEntityPointers
+void __fastcall AMarvelHUD_UpdateScreenEdgeEntityPointers(AMarvelHUD* hud);
 
 // UGameViewportClient::GetMousePosition
 FVector2D* __fastcall UGameViewportClient_GetMousePosition(UGameViewportClient* gameViewportClient, FVector2D* result);

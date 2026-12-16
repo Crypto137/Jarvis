@@ -7,6 +7,8 @@ namespace Jarvis::UnrealWrapper
 
 constexpr float kMaxUIHeight = 1080.0f;
 
+static bool s_updatingScreenEdgeEntityPointers = false;
+
 void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMarvelGFxFrontEnd_VideoSettings* videoSettings, void* result)
 {
     // The game clamps resolution options to the range from 1152x768 to 2560x1600.
@@ -23,8 +25,8 @@ void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMar
     return;
     */
 
-    videoSettings->m_resolutionMax.x = 7680.0f;
-    videoSettings->m_resolutionMax.y = 4320.0f;
+    videoSettings->m_resolutionMax.X = 7680.0f;
+    videoSettings->m_resolutionMax.Y = 4320.0f;
 
     g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal(videoSettings, result);
 }
@@ -38,6 +40,8 @@ void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGa
 #endif
 {
     // Here we temporarily scale UCanvas to make sure actor overhead bars / tooltips are correctly placed when we're scaling the UI.
+    // Here we assume that ClipX/Y are equal to SizeX/Y, which theoretically may not be accurate with non-zero origin values.
+    // In practice I don't think the game uses non-zero origin values, so I believe it should be fine.
     float clipX, clipY;
     int sizeX, sizeY;
 
@@ -53,9 +57,9 @@ void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGa
         float factor = clipY / kMaxUIHeight;
 
         canvas->ClipX = clipX / factor;
-        canvas->ClipY = clipY / factor;
+        canvas->ClipY = kMaxUIHeight;
         canvas->SizeX = static_cast<int>(sizeX / factor);
-        canvas->SizeY = static_cast<int>(sizeY / factor);
+        canvas->SizeY = static_cast<int>(kMaxUIHeight);
     }
     
 #if GAME_VERSION >= 53
@@ -73,6 +77,31 @@ void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGa
     }
 }
 
+FVector* __fastcall AMarvelHUD_ProjectFromGameToScreen(AMarvelHUD* hud, FVector* result, FVector* worldPosition)
+{
+    g_AMarvelHUD_ProjectFromGameToScreenOriginal(hud, result, worldPosition);
+
+    // s_updatingScreenEdgeEntityPointers prevents position translation from being applied when
+    // ProjectFromGameToScreen is called in cases where translation is already applied.
+    if (s_updatingScreenEdgeEntityPointers && hud->SizeY > kMaxUIHeight)
+    {
+        float factor = hud->SizeY / kMaxUIHeight;
+        result->X /= factor;
+        result->Y /= factor;
+    }
+
+    return result;
+}
+
+void __fastcall AMarvelHUD_UpdateScreenEdgeEntityPointers(AMarvelHUD* hud)
+{
+    s_updatingScreenEdgeEntityPointers = true;
+
+    g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal(hud);
+
+    s_updatingScreenEdgeEntityPointers = false;
+}
+
 FVector2D* __fastcall UGameViewportClient_GetMousePosition(UGameViewportClient* gameViewportClient, FVector2D* result)
 {
     g_UGameViewportClient_GetMousePositionOriginal(gameViewportClient, result);
@@ -82,11 +111,11 @@ FVector2D* __fastcall UGameViewportClient_GetMousePosition(UGameViewportClient* 
     FVector2D viewportSize{};
     g_UGameViewportClient_GetViewportSizeOriginal(gameViewportClient, &viewportSize);
 
-    if (viewportSize.y > kMaxUIHeight)
+    if (viewportSize.Y > kMaxUIHeight)
     {
-        float factor = viewportSize.y / kMaxUIHeight;
-        result->x /= factor;
-        result->y /= factor;
+        float factor = viewportSize.Y / kMaxUIHeight;
+        result->X /= factor;
+        result->Y /= factor;
     }
 
     return result;
@@ -99,14 +128,13 @@ void __fastcall UGameViewportClient_GetViewportSize(UGameViewportClient* gameVie
     // UI layout scripts call UGameViewportClient::GetViewportSize() to get boundaries for positioning panels/widgets.
     // Here we cap vertical resolution at 1080p to limit UI to a box in the middle of the screen that will get scaled
     // up in Scaleform::GFx::MovieImpl::SetViewport() if necessary.
-    float& x = result->x;
-    float& y = result->y;
+    FVector2D& viewportSize = *result;
 
-    if (y > kMaxUIHeight)
+    if (viewportSize.Y > kMaxUIHeight)
     {
-        float factor = y / kMaxUIHeight;
-        x /= factor;
-        y = kMaxUIHeight;
+        float factor = viewportSize.Y / kMaxUIHeight;
+        viewportSize.X /= factor;
+        viewportSize.Y = kMaxUIHeight;
     }
 }
 

@@ -145,6 +145,22 @@ void InitUnrealWrapper()
             &UnrealWrapper::g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal);
     }
 
+    void* projectFromGameToScreen = HookUtils::GetPointer<void>(s_versionInfo->addresses.AMarvelHUD_ProjectFromGameToScreen);
+    if (projectFromGameToScreen)
+    {
+        HookUtils::CreateDetour(projectFromGameToScreen,
+            &UnrealWrapper::AMarvelHUD_ProjectFromGameToScreen,
+            &UnrealWrapper::g_AMarvelHUD_ProjectFromGameToScreenOriginal);
+    }
+
+    void* updateScreenEdgeEntityPointers = HookUtils::GetPointer<void>(s_versionInfo->addresses.AMarvelHUD_UpdateScreenEdgeEntityPointers);
+    if (updateScreenEdgeEntityPointers)
+    {
+        HookUtils::CreateDetour(updateScreenEdgeEntityPointers,
+            &UnrealWrapper::AMarvelHUD_UpdateScreenEdgeEntityPointers,
+            &UnrealWrapper::g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal);
+    }
+
     void* getMousePosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetMousePosition);
     if (getMousePosition)
     {

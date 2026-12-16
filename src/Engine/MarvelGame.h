@@ -5,6 +5,16 @@
 // Contains Marvel Heroes specific Unreal Engine side structures.
 // Generic Unreal Engine structures belong in UnrealEngine3.h.
 
+struct AMarvelHUD : AHUD
+{
+    using ProjectFromGameToScreenFn = FVector* (__fastcall *)(AMarvelHUD* hud, FVector* result, FVector* worldPosition);
+    using UpdateScreenEdgeEntityPointersFn = void (__fastcall *)(AMarvelHUD* hud);
+
+    char data[640];
+};
+
+static_assert(sizeof(AMarvelHUD) == 2016);
+
 // Class hierarchy (to be confirmed): UObject -> UGFxObject -> UMarvelGFxPanel -> UMarvelGFxPanelFrontEnd -> UMarvelGFxFrontEnd_SettingsBase -> UMarvelGFxFrontEnd_VideoSettings
 // TODO: Restore structures for the entire hierarchy?
 struct UMarvelGFxFrontEnd_VideoSettings
@@ -31,7 +41,6 @@ static_assert(sizeof(UMarvelGFxFrontEnd_VideoSettings) == 660);
 static_assert(sizeof(UMarvelGFxFrontEnd_VideoSettings) == 664);
 #endif
 
-struct AMarvelHUD;
 struct UMarvelGFxActorComp;
 
 struct UMarvelGFxGameUI
