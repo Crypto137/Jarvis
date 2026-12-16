@@ -29,8 +29,13 @@ void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMar
     g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal(videoSettings, result);
 }
 
+#if GAME_VERSION >= 53
+void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, UMarvelGFxActorComp* actorComp,
+    UCanvas* canvas, FVector2D offset, float a6)
+#else
 void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
     UCanvas* canvas, FVector2D offset, float a6)
+#endif
 {
     // Here we temporarily scale UCanvas to make sure actor overhead bars / tooltips are correctly placed when we're scaling the UI.
     float clipX, clipY;
@@ -53,7 +58,11 @@ void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGa
         canvas->SizeY = static_cast<int>(sizeY / factor);
     }
     
+#if GAME_VERSION >= 53
+    g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal(gameUI, actorComp, canvas, offset, a6);
+#else
     g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal(gameUI, hud, actorComp, canvas, offset, a6);
+#endif
 
     if (translate)
     {

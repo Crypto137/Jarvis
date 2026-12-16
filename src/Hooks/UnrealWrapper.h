@@ -17,8 +17,13 @@ inline Scaleform::GFx::MovieImpl::SetViewportFn g_Scaleform_GFx_MovieImpl_SetVie
 void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMarvelGFxFrontEnd_VideoSettings* videoSettings, void* result);
 
 // UMarvelGFxGameUI::UpdateActorComponentScreenLocation
+#if GAME_VERSION >= 53
+void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, UMarvelGFxActorComp* actorComp,
+    UCanvas* canvas, FVector2D offset, float a6);
+#else
 void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
     UCanvas* canvas, FVector2D offset, float a6);
+#endif
 
 // UGameViewportClient::GetMousePosition
 FVector2D* __fastcall UGameViewportClient_GetMousePosition(UGameViewportClient* gameViewportClient, FVector2D* result);

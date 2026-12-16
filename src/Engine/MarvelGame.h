@@ -36,6 +36,11 @@ struct UMarvelGFxActorComp;
 
 struct UMarvelGFxGameUI
 {
+#if GAME_VERSION >= 53
+    using UpdateActorComponentScreenLocationFn = void(__fastcall*)(UMarvelGFxGameUI* gameUI, UMarvelGFxActorComp* actorComp,
+        UCanvas* canvas, FVector2D offset, float a6);
+#else
     using UpdateActorComponentScreenLocationFn = void (__fastcall *)(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
         UCanvas* canvas, FVector2D offset, float a6);
+#endif
 };
