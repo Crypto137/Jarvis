@@ -90,18 +90,28 @@ void InitClientAppWrapper()
 {
     assert(s_versionInfo);
 
-    if (s_versionInfo->addresses.UnrealClientApp_vtable)
+    void** vtable = HookUtils::GetPointer<void*>(s_versionInfo->addresses.UnrealClientApp_vtable);
+    if (vtable)
     {
-        void** vtable = HookUtils::GetPointer<void*>(s_versionInfo->addresses.UnrealClientApp_vtable);
-        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Initialize], &ClientAppWrapper::Initialize, &ClientAppWrapper::g_InitializeOriginal);
-        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Shutdown], &ClientAppWrapper::Shutdown, &ClientAppWrapper::g_ShutdownOriginal);
-        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Tick], &ClientAppWrapper::Tick, &ClientAppWrapper::g_TickOriginal);
+        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Initialize],
+            &ClientAppWrapper::Initialize,
+            &ClientAppWrapper::g_InitializeOriginal);
+
+        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Shutdown],
+            &ClientAppWrapper::Shutdown,
+            &ClientAppWrapper::g_ShutdownOriginal);
+
+        HookUtils::Patch(&vtable[Gazillion::ClientApp::eVTS_Tick],
+            &ClientAppWrapper::Tick,
+            &ClientAppWrapper::g_TickOriginal);
     }
 
-    if (s_versionInfo->addresses.GetSiteConfigFromWeb)
+    void* getSiteConfigFromWeb = HookUtils::GetPointer(s_versionInfo->addresses.GetSiteConfigFromWeb);
+    if (getSiteConfigFromWeb)
     {
-        void* getSiteConfigFromWeb = HookUtils::GetPointer<void>(s_versionInfo->addresses.GetSiteConfigFromWeb);
-        HookUtils::CreateDetour(getSiteConfigFromWeb, &ClientAppWrapper::GetSiteConfigFromWeb, &ClientAppWrapper::g_GetSiteConfigFromWebOriginal);
+        HookUtils::CreateDetour(getSiteConfigFromWeb,
+            &ClientAppWrapper::GetSiteConfigFromWeb,
+            &ClientAppWrapper::g_GetSiteConfigFromWebOriginal);
     }
 }
 
@@ -109,16 +119,20 @@ void InitPakFileSystemWrapper()
 {
     assert(s_versionInfo);
 
-    if (s_versionInfo->addresses.PakFileSystem_Configure)
+    void* pakFileSystemConfigure = HookUtils::GetPointer(s_versionInfo->addresses.PakFileSystem_Configure);
+    if (pakFileSystemConfigure)
     {
-        void* pakFileSystemConfigure = HookUtils::GetPointer<void>(s_versionInfo->addresses.PakFileSystem_Configure);
-        HookUtils::CreateDetour(pakFileSystemConfigure, &PakFileSystemWrapper::PakFileSystem_Configure, &PakFileSystemWrapper::g_PakFileSystem_Configure);
+        HookUtils::CreateDetour(pakFileSystemConfigure,
+            &PakFileSystemWrapper::PakFileSystem_Configure,
+            &PakFileSystemWrapper::g_PakFileSystem_Configure);
     }
 
-    if (s_versionInfo->addresses.PakFileSystem_LoadFromPak)
+    void* pakFileSystemLoadFromPak = HookUtils::GetPointer(s_versionInfo->addresses.PakFileSystem_LoadFromPak);
+    if (pakFileSystemLoadFromPak)
     {
-        void* pakFileSystemLoadFromPak = HookUtils::GetPointer<void>(s_versionInfo->addresses.PakFileSystem_LoadFromPak);
-        HookUtils::CreateDetour(pakFileSystemLoadFromPak, &PakFileSystemWrapper::PakFileSystem_LoadFromPak, &PakFileSystemWrapper::g_PakFileSystem_LoadFromPak);
+        HookUtils::CreateDetour(pakFileSystemLoadFromPak,
+            &PakFileSystemWrapper::PakFileSystem_LoadFromPak,
+            &PakFileSystemWrapper::g_PakFileSystem_LoadFromPak);
     }
 
     Jarvis::PakFileSystemWrapper::g_PakFileSystem_GetModTime =
@@ -129,7 +143,7 @@ void InitUIScaling()
 {
     assert(s_versionInfo);
 
-    void* getOptionValuesResolution = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution);
+    void* getOptionValuesResolution = HookUtils::GetPointer(s_versionInfo->addresses.UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution);
     if (getOptionValuesResolution)
     {
         HookUtils::CreateDetour(getOptionValuesResolution,
@@ -137,7 +151,7 @@ void InitUIScaling()
             &UIScaling::g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal);
     }
 
-    void* updateActorComponentScreenLocation = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxGameUI_UpdateActorComponentScreenLocation);
+    void* updateActorComponentScreenLocation = HookUtils::GetPointer(s_versionInfo->addresses.UMarvelGFxGameUI_UpdateActorComponentScreenLocation);
     if (updateActorComponentScreenLocation)
     {
         HookUtils::CreateDetour(updateActorComponentScreenLocation,
@@ -145,7 +159,7 @@ void InitUIScaling()
             &UIScaling::g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal);
     }
 
-    void* projectFromGameToScreen = HookUtils::GetPointer<void>(s_versionInfo->addresses.AMarvelHUD_ProjectFromGameToScreen);
+    void* projectFromGameToScreen = HookUtils::GetPointer(s_versionInfo->addresses.AMarvelHUD_ProjectFromGameToScreen);
     if (projectFromGameToScreen)
     {
         HookUtils::CreateDetour(projectFromGameToScreen,
@@ -153,7 +167,7 @@ void InitUIScaling()
             &UIScaling::g_AMarvelHUD_ProjectFromGameToScreenOriginal);
     }
 
-    void* updateScreenEdgeEntityPointers = HookUtils::GetPointer<void>(s_versionInfo->addresses.AMarvelHUD_UpdateScreenEdgeEntityPointers);
+    void* updateScreenEdgeEntityPointers = HookUtils::GetPointer(s_versionInfo->addresses.AMarvelHUD_UpdateScreenEdgeEntityPointers);
     if (updateScreenEdgeEntityPointers)
     {
         HookUtils::CreateDetour(updateScreenEdgeEntityPointers,
@@ -161,7 +175,7 @@ void InitUIScaling()
             &UIScaling::g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal);
     }
 
-    void* floatingNumberCompOnUpdateScreenPosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition);
+    void* floatingNumberCompOnUpdateScreenPosition = HookUtils::GetPointer(s_versionInfo->addresses.UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition);
     if (floatingNumberCompOnUpdateScreenPosition)
     {
         HookUtils::CreateDetour(floatingNumberCompOnUpdateScreenPosition,
@@ -169,7 +183,7 @@ void InitUIScaling()
             &UIScaling::g_UMarvelGFxFloatingNumberComp_OnUpdateScreenPositionOriginal);
     }
 
-    void* getMousePosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetMousePosition);
+    void* getMousePosition = HookUtils::GetPointer(s_versionInfo->addresses.UGameViewportClient_GetMousePosition);
     if (getMousePosition)
     {
         HookUtils::CreateDetour(getMousePosition,
@@ -177,7 +191,7 @@ void InitUIScaling()
             &UIScaling::g_UGameViewportClient_GetMousePositionOriginal);
     }
 
-    void* getViewportSize = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetViewportSize);
+    void* getViewportSize = HookUtils::GetPointer(s_versionInfo->addresses.UGameViewportClient_GetViewportSize);
     if (getViewportSize)
     {
         HookUtils::CreateDetour(getViewportSize,
@@ -185,7 +199,7 @@ void InitUIScaling()
             &UIScaling::g_UGameViewportClient_GetViewportSizeOriginal);
     }
 
-    void* setViewport = HookUtils::GetPointer<void>(s_versionInfo->addresses.Scaleform_GFx_MovieImpl_SetViewport);
+    void* setViewport = HookUtils::GetPointer(s_versionInfo->addresses.Scaleform_GFx_MovieImpl_SetViewport);
     if (setViewport)
     {
         HookUtils::CreateDetour(setViewport,
@@ -198,16 +212,20 @@ void InitWinApiWrapper()
 {
     assert(s_versionInfo);
 
-    if (s_versionInfo->addresses.CryptImportKey)
+    void** cryptImportKey = HookUtils::GetPointer<void*>(s_versionInfo->addresses.CryptImportKey);
+    if (cryptImportKey)
     {
-        void** slot = HookUtils::GetPointer<void*>(s_versionInfo->addresses.CryptImportKey);
-        HookUtils::Patch(slot, &WinApiWrapper::CryptImportKey, &WinApiWrapper::g_CryptImportKeyOriginal);
+        HookUtils::Patch(cryptImportKey,
+            &WinApiWrapper::CryptImportKey,
+            &WinApiWrapper::g_CryptImportKeyOriginal);
     }
 
-    if (s_versionInfo->addresses.SetUnhandledExceptionFilter)
+    void** setUnhandledExceptionFilter = HookUtils::GetPointer<void*>(s_versionInfo->addresses.SetUnhandledExceptionFilter);
+    if (setUnhandledExceptionFilter)
     {
-        void** slot = HookUtils::GetPointer<void*>(s_versionInfo->addresses.SetUnhandledExceptionFilter);
-        HookUtils::Patch(slot, &WinApiWrapper::SetUnhandledExceptionFilter, &WinApiWrapper::g_SetUnhandledExceptionFilterOriginal);
+        HookUtils::Patch(setUnhandledExceptionFilter,
+            &WinApiWrapper::SetUnhandledExceptionFilter,
+            &WinApiWrapper::g_SetUnhandledExceptionFilterOriginal);
     }
 }
 
@@ -249,8 +267,13 @@ void UpdateImGuiBridge()
 
     ImGuiBridge::g_Gui = &GuiImpl::Instance();
 
-    HookUtils::Patch(&vtable[D3D9::eDMS_Reset], &ImGuiBridge::Reset, &ImGuiBridge::g_ResetOriginal);
-    HookUtils::Patch(&vtable[D3D9::eDMS_Present], &ImGuiBridge::Present, &ImGuiBridge::g_PresentOriginal);
+    HookUtils::Patch(&vtable[D3D9::eDMS_Reset],
+        &ImGuiBridge::Reset,
+        &ImGuiBridge::g_ResetOriginal);
+
+    HookUtils::Patch(&vtable[D3D9::eDMS_Present],
+        &ImGuiBridge::Present,
+        &ImGuiBridge::g_PresentOriginal);
 
     patchedVtable = vtable;
 }
