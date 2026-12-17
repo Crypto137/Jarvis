@@ -20,6 +20,8 @@ This project is currently very early in development and is intended to be used p
 
 - Enabled resolution selection up to 8K via the in-game options menu.
 
+- Implemented UI scaling when rendering in resolutions above 1080p.
+
 - Added a Dear ImGui based configuration menu, toggleable via the `F8` key.
 
 - Various bug fixes.
