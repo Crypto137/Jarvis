@@ -4,7 +4,7 @@
 #include "Engine/Scaleform.h"
 #include "Engine/UnrealEngine3.h"
 
-namespace Jarvis::UnrealWrapper
+namespace Jarvis::UIScaling
 {
 
 // Most of the hooks here resolve various side effects that appear as a result of UI scale and render resolution not matching.

@@ -20,7 +20,7 @@
 #include "Hooks/HookUtils.h"
 #include "Hooks/ImGuiBridge.h"
 #include "Hooks/PakFileSystemWrapper.h"
-#include "Hooks/UnrealWrapper.h"
+#include "Hooks/UIScaling.h"
 #include "Hooks/VersionInfo.h"
 #include "Hooks/WinApiWrapper.h"
 
@@ -125,7 +125,7 @@ void InitPakFileSystemWrapper()
         static_cast<Gazillion::PakFileSystem::GetModTimeFn>(HookUtils::GetPointer(s_versionInfo->addresses.PakFileSystem_GetModTime));
 }
 
-void InitUnrealWrapper()
+void InitUIScaling()
 {
     assert(s_versionInfo);
 
@@ -133,64 +133,64 @@ void InitUnrealWrapper()
     if (getOptionValuesResolution)
     {
         HookUtils::CreateDetour(getOptionValuesResolution,
-            &UnrealWrapper::UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution,
-            &UnrealWrapper::g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal);
+            &UIScaling::UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution,
+            &UIScaling::g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal);
     }
 
     void* updateActorComponentScreenLocation = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxGameUI_UpdateActorComponentScreenLocation);
     if (updateActorComponentScreenLocation)
     {
         HookUtils::CreateDetour(updateActorComponentScreenLocation,
-            &UnrealWrapper::UMarvelGFxGameUI_UpdateActorComponentScreenLocation,
-            &UnrealWrapper::g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal);
+            &UIScaling::UMarvelGFxGameUI_UpdateActorComponentScreenLocation,
+            &UIScaling::g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal);
     }
 
     void* projectFromGameToScreen = HookUtils::GetPointer<void>(s_versionInfo->addresses.AMarvelHUD_ProjectFromGameToScreen);
     if (projectFromGameToScreen)
     {
         HookUtils::CreateDetour(projectFromGameToScreen,
-            &UnrealWrapper::AMarvelHUD_ProjectFromGameToScreen,
-            &UnrealWrapper::g_AMarvelHUD_ProjectFromGameToScreenOriginal);
+            &UIScaling::AMarvelHUD_ProjectFromGameToScreen,
+            &UIScaling::g_AMarvelHUD_ProjectFromGameToScreenOriginal);
     }
 
     void* updateScreenEdgeEntityPointers = HookUtils::GetPointer<void>(s_versionInfo->addresses.AMarvelHUD_UpdateScreenEdgeEntityPointers);
     if (updateScreenEdgeEntityPointers)
     {
         HookUtils::CreateDetour(updateScreenEdgeEntityPointers,
-            &UnrealWrapper::AMarvelHUD_UpdateScreenEdgeEntityPointers,
-            &UnrealWrapper::g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal);
+            &UIScaling::AMarvelHUD_UpdateScreenEdgeEntityPointers,
+            &UIScaling::g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal);
     }
 
     void* floatingNumberCompOnUpdateScreenPosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition);
     if (floatingNumberCompOnUpdateScreenPosition)
     {
         HookUtils::CreateDetour(floatingNumberCompOnUpdateScreenPosition,
-            &UnrealWrapper::UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition,
-            &UnrealWrapper::g_UMarvelGFxFloatingNumberComp_OnUpdateScreenPositionOriginal);
+            &UIScaling::UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition,
+            &UIScaling::g_UMarvelGFxFloatingNumberComp_OnUpdateScreenPositionOriginal);
     }
 
     void* getMousePosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetMousePosition);
     if (getMousePosition)
     {
         HookUtils::CreateDetour(getMousePosition,
-            &UnrealWrapper::UGameViewportClient_GetMousePosition,
-            &UnrealWrapper::g_UGameViewportClient_GetMousePositionOriginal);
+            &UIScaling::UGameViewportClient_GetMousePosition,
+            &UIScaling::g_UGameViewportClient_GetMousePositionOriginal);
     }
 
     void* getViewportSize = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetViewportSize);
     if (getViewportSize)
     {
         HookUtils::CreateDetour(getViewportSize,
-            &UnrealWrapper::UGameViewportClient_GetViewportSize,
-            &UnrealWrapper::g_UGameViewportClient_GetViewportSizeOriginal);
+            &UIScaling::UGameViewportClient_GetViewportSize,
+            &UIScaling::g_UGameViewportClient_GetViewportSizeOriginal);
     }
 
     void* setViewport = HookUtils::GetPointer<void>(s_versionInfo->addresses.Scaleform_GFx_MovieImpl_SetViewport);
     if (setViewport)
     {
         HookUtils::CreateDetour(setViewport,
-            &UnrealWrapper::Scaleform_GFx_MovieImpl_SetViewport,
-            &UnrealWrapper::g_Scaleform_GFx_MovieImpl_SetViewportOriginal);
+            &UIScaling::Scaleform_GFx_MovieImpl_SetViewport,
+            &UIScaling::g_Scaleform_GFx_MovieImpl_SetViewportOriginal);
     }
 }
 
@@ -284,7 +284,7 @@ void Init()
     InitPointers();
     InitClientAppWrapper();
     InitPakFileSystemWrapper();
-    InitUnrealWrapper();
+    InitUIScaling();
     InitWinApiWrapper();
     
     GuiTabs::Initialize();

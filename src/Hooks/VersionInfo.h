@@ -36,7 +36,7 @@ struct VersionInfoAddresses
     uint64_t PakFileSystem_LoadFromPak;
     uint64_t GameDatabasePaths_s_singleton;
 
-    // Unreal
+    // UI Scaling
     uint64_t UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution;
     uint64_t UMarvelGFxGameUI_UpdateActorComponentScreenLocation;
     uint64_t AMarvelHUD_ProjectFromGameToScreen;

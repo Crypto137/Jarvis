@@ -1,8 +1,8 @@
-#include "Hooks/UnrealWrapper.h"
+#include "Hooks/UIScaling.h"
 
 #include "Gazillion/Core/Tracing/Tracing.h"
 
-namespace Jarvis::UnrealWrapper
+namespace Jarvis::UIScaling
 {
 
 constexpr float kMaxUIHeight = 1080.0f;
