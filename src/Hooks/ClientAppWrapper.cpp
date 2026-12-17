@@ -1,5 +1,9 @@
 #include "Hooks/ClientAppWrapper.h"
 
+#include <cstdio>
+
+#include "version.h"
+#include "Gazillion/Core/String/String.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
 #include "Hooks/PakFileSystemWrapper.h"
 
@@ -53,6 +57,20 @@ Gazillion::SiteConfig::SiteConfigErrorCode __fastcall GetSiteConfigFromWeb(Gazil
     }
 
     return g_GetSiteConfigFromWebOriginal(siteConfig);
+}
+
+Gazillion::String* __fastcall GetVersionString(Gazillion::ClientApp* clientApp, Gazillion::String* result)
+{
+    g_GetVersionStringOriginal(clientApp, result);
+
+    // The version label on the login screen wraps when exceeds roughly 48-52 characters
+    // (the font is not monospace), so we include just the most important stuff.
+    // The full version string is printed via ImGui if needed.
+    char buffer[128];
+    snprintf(buffer, sizeof(buffer), "%s J: %s-%s", result->ToAnsi(), PROJECT_VERSION, PROJECT_GIT_COMMIT);
+
+    *result = buffer;
+    return result;
 }
 
 }  // namespace Jarvis::ClientAppWrapper

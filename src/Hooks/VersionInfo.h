@@ -26,6 +26,7 @@ struct VersionInfoAddresses
     uint64_t s_clientApp;
     uint64_t UnrealClientApp_vtable;
     uint64_t GetSiteConfigFromWeb;
+    uint64_t ClientApp_GetVersionString;
 
     // Core
     uint64_t Core_s_singleton;

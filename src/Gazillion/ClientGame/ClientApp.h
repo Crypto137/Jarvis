@@ -5,6 +5,7 @@
 #include "Gazillion/Core/CommandLineArgs.h"
 #include "Gazillion/Core/Collections/Vector.h"
 #include "Gazillion/Core/Debug/Debug.h"
+#include "Gazillion/Core/String/String.h"
 #include "Gazillion/Game/Type/GameType.h"
 
 namespace Gazillion
@@ -83,6 +84,7 @@ struct ClientApp
     using InitializeFn = bool (__fastcall *)(ClientApp* clientApp, const ClientAppInitSettings* settings);
     using ShutdownFn = void (__fastcall *)(ClientApp* clientApp);
     using TickFn = void (__fastcall *)(ClientApp* clientApp, float delta);
+    using GetVersionStringFn = Gazillion::String* (__fastcall *)(ClientApp* clientApp, Gazillion::String* result);
 
     static ClientApp* Singleton()
     {

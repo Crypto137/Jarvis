@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.20)
-project(jarvis LANGUAGES CXX)
+project(jarvis VERSION 0.1.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")  # static CRT: no runtime DLLs next to the game
 
@@ -8,6 +8,38 @@ set(MINHOOK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/minhook" CACHE PATH "Min
 
 set(GAME_VERSION "0" CACHE STRING "Target game version")
 
+# Git Metadata
+execute_process(
+  COMMAND git rev-parse --abbrev-ref HEAD
+  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+  OUTPUT_VARIABLE PROJECT_GIT_BRANCH
+  OUTPUT_STRIP_TRAILING_WHITESPACE
+  ERROR_QUIET
+)
+
+if(NOT PROJECT_GIT_BRANCH)
+  set(PROJECT_GIT_BRANCH "unknown")
+endif()
+
+execute_process(
+  COMMAND git rev-parse --short HEAD
+  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+  OUTPUT_VARIABLE PROJECT_GIT_COMMIT
+  OUTPUT_STRIP_TRAILING_WHITESPACE
+  ERROR_QUIET
+)
+
+if(NOT PROJECT_GIT_COMMIT)
+  set(PROJECT_GIT_COMMIT "unknown")
+endif()
+
+configure_file(
+    ${CMAKE_CURRENT_SOURCE_DIR}/src/version.h.in
+    ${CMAKE_CURRENT_BINARY_DIR}/generated/version.h
+    @ONLY
+)
+
+# Source code
 add_subdirectory("${MINHOOK_DIR}")
 
 add_library(jarvis SHARED
@@ -43,6 +75,7 @@ set_target_properties(jarvis PROPERTIES OUTPUT_NAME dinput8 PREFIX "")
 
 target_include_directories(jarvis PRIVATE
   src
+  ${CMAKE_BINARY_DIR}/generated
   ${IMGUI_DIR}
   ${IMGUI_DIR}/backends
   ${MINHOOK_DIR}/include

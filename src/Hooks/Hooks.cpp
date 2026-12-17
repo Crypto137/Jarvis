@@ -113,6 +113,14 @@ void InitClientAppWrapper()
             &ClientAppWrapper::GetSiteConfigFromWeb,
             &ClientAppWrapper::g_GetSiteConfigFromWebOriginal);
     }
+
+    void* getVersionString = HookUtils::GetPointer(s_versionInfo->addresses.ClientApp_GetVersionString);
+    if (getVersionString)
+    {
+        HookUtils::CreateDetour(getVersionString,
+            &ClientAppWrapper::GetVersionString,
+            &ClientAppWrapper::g_GetVersionStringOriginal);
+    }
 }
 
 void InitPakFileSystemWrapper()

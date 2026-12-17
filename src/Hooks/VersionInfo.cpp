@@ -28,6 +28,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x142B31930),  // s_clientApp
         RVA(0x142206DD8),  // UnrealClientApp_vtable
         RVA(0x14185F2D0),  // GetSiteConfigFromWeb
+        RVA(0x1416DEC30),  // ClientApp_GetVersionString
         RVA(0x142B7ED18),  // Core_s_singleton
         RVA(0x140583860),  // PakFileSystem_Configure
         RVA(0x140583CE0),  // PakFileSystem_GetModTime
@@ -56,6 +57,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x142C69880),  // s_clientApp
         RVA(0x1422DB778),  // UnrealClientApp_vtable
         RVA(0x1418EDEE0),  // GetSiteConfigFromWeb
+        RVA(0x141754E00),  // ClientApp_GetVersionString
         RVA(0x142CB6ED8),  // Core_s_singleton
         RVA(0x14058FEB0),  // PakFileSystem_Configure
         RVA(0x140590330),  // PakFileSystem_GetModTime
@@ -84,6 +86,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x142C06218),  // s_clientApp
         RVA(0x142242120),  // UnrealClientApp_vtable
         RVA(0x141556060),  // GetSiteConfigFromWeb
+        RVA(0x1413BC030),  // ClientApp_GetVersionString
         RVA(0x142C554A8),  // Core_s_singleton
         RVA(0x14020FA70),  // PakFileSystem_Configure
         RVA(0x14020FF00),  // PakFileSystem_GetModTime
