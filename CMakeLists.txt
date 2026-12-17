@@ -8,30 +8,17 @@ set(MINHOOK_DIR "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/minhook" CACHE PATH "Min
 
 set(GAME_VERSION "0" CACHE STRING "Target game version")
 
-# Git Metadata
-execute_process(
-  COMMAND git rev-parse --abbrev-ref HEAD
-  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-  OUTPUT_VARIABLE PROJECT_GIT_BRANCH
-  OUTPUT_STRIP_TRAILING_WHITESPACE
-  ERROR_QUIET
+# Version header generation on build
+add_custom_target(update_version
+  COMMAND ${CMAKE_COMMAND}
+          -DSOURCE_DIR=${CMAKE_CURRENT_SOURCE_DIR}
+          -DBINARY_DIR=${CMAKE_CURRENT_BINARY_DIR}
+          -DPROJECT_VERSION=${PROJECT_VERSION}
+          -P ${CMAKE_CURRENT_SOURCE_DIR}/cmake/update_version.cmake
+  BYPRODUCTS ${CMAKE_CURRENT_BINARY_DIR}/generated/version.h
+  COMMENT "Generating version header"
+  VERBATIM
 )
-
-if(NOT PROJECT_GIT_BRANCH)
-  set(PROJECT_GIT_BRANCH "unknown")
-endif()
-
-execute_process(
-  COMMAND git rev-parse --short HEAD
-  WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
-  OUTPUT_VARIABLE PROJECT_GIT_COMMIT
-  OUTPUT_STRIP_TRAILING_WHITESPACE
-  ERROR_QUIET
-)
-
-if(NOT PROJECT_GIT_COMMIT)
-  set(PROJECT_GIT_COMMIT "unknown")
-endif()
 
 configure_file(
     ${CMAKE_CURRENT_SOURCE_DIR}/src/version.h.in
@@ -72,6 +59,8 @@ add_library(jarvis SHARED
 
 # The game imports DirectInput8Create from dinput8.dll, so this DLL is named dinput8.dll.
 set_target_properties(jarvis PROPERTIES OUTPUT_NAME dinput8 PREFIX "")
+
+add_dependencies(jarvis update_version)
 
 target_include_directories(jarvis PRIVATE
   src
