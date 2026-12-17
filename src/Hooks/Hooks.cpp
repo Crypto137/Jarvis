@@ -20,7 +20,7 @@
 #include "Hooks/HookUtils.h"
 #include "Hooks/ImGuiBridge.h"
 #include "Hooks/PakFileSystemWrapper.h"
-#include "Hooks/UnrealWrapper.h"
+#include "Hooks/UIScaling.h"
 #include "Hooks/VersionInfo.h"
 #include "Hooks/WinApiWrapper.h"
 
@@ -125,14 +125,72 @@ void InitPakFileSystemWrapper()
         static_cast<Gazillion::PakFileSystem::GetModTimeFn>(HookUtils::GetPointer(s_versionInfo->addresses.PakFileSystem_GetModTime));
 }
 
-void InitUnrealWrapper()
+void InitUIScaling()
 {
     assert(s_versionInfo);
 
-    if (s_versionInfo->addresses.UMarvelGFxFrontEnd_GetResolutionOptions)
+    void* getOptionValuesResolution = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution);
+    if (getOptionValuesResolution)
     {
-        void* getResolutionOptions = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFrontEnd_GetResolutionOptions);
-        HookUtils::CreateDetour(getResolutionOptions, &UnrealWrapper::UMarvelGFxFrontEnd_GetResolutionOptions, &UnrealWrapper::g_UMarvelGFxFrontEnd_GetResolutionOptionsOriginal);
+        HookUtils::CreateDetour(getOptionValuesResolution,
+            &UIScaling::UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution,
+            &UIScaling::g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal);
+    }
+
+    void* updateActorComponentScreenLocation = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxGameUI_UpdateActorComponentScreenLocation);
+    if (updateActorComponentScreenLocation)
+    {
+        HookUtils::CreateDetour(updateActorComponentScreenLocation,
+            &UIScaling::UMarvelGFxGameUI_UpdateActorComponentScreenLocation,
+            &UIScaling::g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal);
+    }
+
+    void* projectFromGameToScreen = HookUtils::GetPointer<void>(s_versionInfo->addresses.AMarvelHUD_ProjectFromGameToScreen);
+    if (projectFromGameToScreen)
+    {
+        HookUtils::CreateDetour(projectFromGameToScreen,
+            &UIScaling::AMarvelHUD_ProjectFromGameToScreen,
+            &UIScaling::g_AMarvelHUD_ProjectFromGameToScreenOriginal);
+    }
+
+    void* updateScreenEdgeEntityPointers = HookUtils::GetPointer<void>(s_versionInfo->addresses.AMarvelHUD_UpdateScreenEdgeEntityPointers);
+    if (updateScreenEdgeEntityPointers)
+    {
+        HookUtils::CreateDetour(updateScreenEdgeEntityPointers,
+            &UIScaling::AMarvelHUD_UpdateScreenEdgeEntityPointers,
+            &UIScaling::g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal);
+    }
+
+    void* floatingNumberCompOnUpdateScreenPosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition);
+    if (floatingNumberCompOnUpdateScreenPosition)
+    {
+        HookUtils::CreateDetour(floatingNumberCompOnUpdateScreenPosition,
+            &UIScaling::UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition,
+            &UIScaling::g_UMarvelGFxFloatingNumberComp_OnUpdateScreenPositionOriginal);
+    }
+
+    void* getMousePosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetMousePosition);
+    if (getMousePosition)
+    {
+        HookUtils::CreateDetour(getMousePosition,
+            &UIScaling::UGameViewportClient_GetMousePosition,
+            &UIScaling::g_UGameViewportClient_GetMousePositionOriginal);
+    }
+
+    void* getViewportSize = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetViewportSize);
+    if (getViewportSize)
+    {
+        HookUtils::CreateDetour(getViewportSize,
+            &UIScaling::UGameViewportClient_GetViewportSize,
+            &UIScaling::g_UGameViewportClient_GetViewportSizeOriginal);
+    }
+
+    void* setViewport = HookUtils::GetPointer<void>(s_versionInfo->addresses.Scaleform_GFx_MovieImpl_SetViewport);
+    if (setViewport)
+    {
+        HookUtils::CreateDetour(setViewport,
+            &UIScaling::Scaleform_GFx_MovieImpl_SetViewport,
+            &UIScaling::g_Scaleform_GFx_MovieImpl_SetViewportOriginal);
     }
 }
 
@@ -226,7 +284,7 @@ void Init()
     InitPointers();
     InitClientAppWrapper();
     InitPakFileSystemWrapper();
-    InitUnrealWrapper();
+    InitUIScaling();
     InitWinApiWrapper();
     
     GuiTabs::Initialize();

@@ -36,8 +36,15 @@ struct VersionInfoAddresses
     uint64_t PakFileSystem_LoadFromPak;
     uint64_t GameDatabasePaths_s_singleton;
 
-    // Unreal
-    uint64_t UMarvelGFxFrontEnd_GetResolutionOptions;
+    // UI Scaling
+    uint64_t UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution;
+    uint64_t UMarvelGFxGameUI_UpdateActorComponentScreenLocation;
+    uint64_t AMarvelHUD_ProjectFromGameToScreen;
+    uint64_t AMarvelHUD_UpdateScreenEdgeEntityPointers;
+    uint64_t UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition;
+    uint64_t UGameViewportClient_GetMousePosition;
+    uint64_t UGameViewportClient_GetViewportSize;
+    uint64_t Scaleform_GFx_MovieImpl_SetViewport;
 
     // Windows API call fixes
     uint64_t CryptImportKey;                // Encryption fix for legacy versions of Wine
