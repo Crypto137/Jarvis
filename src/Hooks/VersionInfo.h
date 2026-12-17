@@ -41,6 +41,7 @@ struct VersionInfoAddresses
     uint64_t UMarvelGFxGameUI_UpdateActorComponentScreenLocation;
     uint64_t AMarvelHUD_ProjectFromGameToScreen;
     uint64_t AMarvelHUD_UpdateScreenEdgeEntityPointers;
+    uint64_t UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition;
     uint64_t UGameViewportClient_GetMousePosition;
     uint64_t UGameViewportClient_GetViewportSize;
     uint64_t Scaleform_GFx_MovieImpl_SetViewport;

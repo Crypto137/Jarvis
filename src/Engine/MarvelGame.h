@@ -28,9 +28,9 @@ struct UMarvelGFxFrontEnd_VideoSettings
 #elif GAME_VERSION == 53
     char baseData[632];
 #endif
-    FVector2D m_resolutionMin;  // Defaults to 1152x768
-    FVector2D m_resolutionMax;  // Defaults to 2560x1600
-    char unkData[16];
+    FVector2D MIN_RESOLUTION;  // Defaults to 1152x768
+    FVector2D MAX_RESOLUTION;  // Defaults to 2560x1600
+    char __ResolutionSort__Delegate[16];
 };
 
 #if GAME_VERSION == 48
@@ -41,15 +41,48 @@ static_assert(sizeof(UMarvelGFxFrontEnd_VideoSettings) == 660);
 static_assert(sizeof(UMarvelGFxFrontEnd_VideoSettings) == 664);
 #endif
 
+struct UMarvelGFxFloatingNumberComp : UActorComponent
+{
+    // Renamed to Update() in 1.53.
+    using OnUpdateScreenPositionFn = void (__fastcall *)(UMarvelGFxFloatingNumberComp* floatingNumberComp, UCanvas* Canvas, float RenderDelta);
+
+    int m_damageNumbersCount;
+    int m_uninitializedDamageTexts;
+    FColor Green;
+    FColor Cyan;
+    FColor Red;
+    FColor LightPurple;
+    FColor Orange;
+    FColor LightOrange;
+    FColor White;
+    FColor Yellow;
+    UFont* defaultFont;
+    UFont* defaultRussianFont;
+    UFont* italicFont;
+    FFontRenderInfo m_defaultFontRenderInfo;
+    float m_defaultFontScale;
+    float m_fontScale;
+    float m_damageNumberYOffset;
+    float m_damageToPlayerColorScaler;
+    float m_incomingPlayerDamageColorScalar;
+    UTexture2D* critTexture;
+    UTexture2D* superCritTexture;
+    UTexture2D* lastHitTexture;
+    //unsigned int flags;                 // damageNumberMoveLeftOrRight, criticalNumberMoveLeftOrRight
+    // Flags don't fit in 296 bytes, sizes from UE3 metadata may be inaccurate, or the flags get rearranged somehow.
+};
+
+static_assert(sizeof(UMarvelGFxFloatingNumberComp) == 296);
+
 struct UMarvelGFxActorComp;
 
 struct UMarvelGFxGameUI
 {
 #if GAME_VERSION >= 53
     using UpdateActorComponentScreenLocationFn = void(__fastcall*)(UMarvelGFxGameUI* gameUI, UMarvelGFxActorComp* actorComp,
-        UCanvas* canvas, FVector2D offset, float a6);
+        UCanvas* Canvas, FVector2D halfResDiff, float RenderDelta);
 #else
-    using UpdateActorComponentScreenLocationFn = void (__fastcall *)(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
-        UCanvas* canvas, FVector2D offset, float a6);
+    using UpdateActorComponentScreenLocationFn = void (__fastcall *)(UMarvelGFxGameUI* gameUI, AMarvelHUD* mhud, UMarvelGFxActorComp* actorComp,
+        UCanvas* Canvas, FVector2D halfResDiff, float RenderDelta);
 #endif
 };

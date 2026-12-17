@@ -161,6 +161,14 @@ void InitUnrealWrapper()
             &UnrealWrapper::g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal);
     }
 
+    void* floatingNumberCompOnUpdateScreenPosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition);
+    if (floatingNumberCompOnUpdateScreenPosition)
+    {
+        HookUtils::CreateDetour(floatingNumberCompOnUpdateScreenPosition,
+            &UnrealWrapper::UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition,
+            &UnrealWrapper::g_UMarvelGFxFloatingNumberComp_OnUpdateScreenPositionOriginal);
+    }
+
     void* getMousePosition = HookUtils::GetPointer<void>(s_versionInfo->addresses.UGameViewportClient_GetMousePosition);
     if (getMousePosition)
     {

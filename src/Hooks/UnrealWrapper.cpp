@@ -8,6 +8,7 @@ namespace Jarvis::UnrealWrapper
 constexpr float kMaxUIHeight = 1080.0f;
 
 static bool s_updatingScreenEdgeEntityPointers = false;
+static float s_currentScaleformViewportScale = 1.0f;
 
 void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMarvelGFxFrontEnd_VideoSettings* videoSettings, void* result)
 {
@@ -25,18 +26,18 @@ void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMar
     return;
     */
 
-    videoSettings->m_resolutionMax.X = 7680.0f;
-    videoSettings->m_resolutionMax.Y = 4320.0f;
+    videoSettings->MAX_RESOLUTION.X = 7680.0f;
+    videoSettings->MAX_RESOLUTION.Y = 4320.0f;
 
     g_UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_ResolutionOriginal(videoSettings, result);
 }
 
 #if GAME_VERSION >= 53
 void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, UMarvelGFxActorComp* actorComp,
-    UCanvas* canvas, FVector2D offset, float a6)
+    UCanvas* Canvas, FVector2D halfResDiff, float RenderDelta)
 #else
-void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, AMarvelHUD* hud, UMarvelGFxActorComp* actorComp,
-    UCanvas* canvas, FVector2D offset, float a6)
+void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGameUI* gameUI, AMarvelHUD* mhud, UMarvelGFxActorComp* actorComp,
+    UCanvas* Canvas, FVector2D halfResDiff, float RenderDelta)
 #endif
 {
     // Here we temporarily scale UCanvas to make sure actor overhead bars / tooltips are correctly placed when we're scaling the UI.
@@ -45,35 +46,35 @@ void __fastcall UMarvelGFxGameUI_UpdateActorComponentScreenLocation(UMarvelGFxGa
     float clipX, clipY;
     int sizeX, sizeY;
 
-    bool translate = canvas->ClipY > kMaxUIHeight;
+    bool translate = Canvas->ClipY > kMaxUIHeight;
 
     if (translate)
     {
-        clipX = canvas->ClipX;
-        clipY = canvas->ClipY;
-        sizeX = canvas->SizeX;
-        sizeY = canvas->SizeY;
+        clipX = Canvas->ClipX;
+        clipY = Canvas->ClipY;
+        sizeX = Canvas->SizeX;
+        sizeY = Canvas->SizeY;
 
         float factor = clipY / kMaxUIHeight;
 
-        canvas->ClipX = clipX / factor;
-        canvas->ClipY = kMaxUIHeight;
-        canvas->SizeX = static_cast<int>(sizeX / factor);
-        canvas->SizeY = static_cast<int>(kMaxUIHeight);
+        Canvas->ClipX = clipX / factor;
+        Canvas->ClipY = kMaxUIHeight;
+        Canvas->SizeX = static_cast<int>(sizeX / factor);
+        Canvas->SizeY = static_cast<int>(kMaxUIHeight);
     }
     
 #if GAME_VERSION >= 53
-    g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal(gameUI, actorComp, canvas, offset, a6);
+    g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal(gameUI, actorComp, Canvas, halfResDiff, RenderDelta);
 #else
-    g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal(gameUI, hud, actorComp, canvas, offset, a6);
+    g_UMarvelGFxGameUI_UpdateActorComponentScreenLocationOriginal(gameUI, mhud, actorComp, Canvas, halfResDiff, RenderDelta);
 #endif
 
     if (translate)
     {
-        canvas->ClipX = clipX;
-        canvas->ClipY = clipY;
-        canvas->SizeX = sizeX;
-        canvas->SizeY = sizeY;
+        Canvas->ClipX = clipX;
+        Canvas->ClipY = clipY;
+        Canvas->SizeX = sizeX;
+        Canvas->SizeY = sizeY;
     }
 }
 
@@ -100,6 +101,16 @@ void __fastcall AMarvelHUD_UpdateScreenEdgeEntityPointers(AMarvelHUD* hud)
     g_AMarvelHUD_UpdateScreenEdgeEntityPointersOriginal(hud);
 
     s_updatingScreenEdgeEntityPointers = false;
+}
+
+void __fastcall UMarvelGFxFloatingNumberComp_OnUpdateScreenPosition(UMarvelGFxFloatingNumberComp* floatingNumberComp, UCanvas* Canvas, float RenderDelta)
+{
+    float fontScale = floatingNumberComp->m_defaultFontScale;
+    floatingNumberComp->m_defaultFontScale = fontScale / s_currentScaleformViewportScale;
+
+    g_UMarvelGFxFloatingNumberComp_OnUpdateScreenPositionOriginal(floatingNumberComp, Canvas, RenderDelta);
+
+    floatingNumberComp->m_defaultFontScale = fontScale;
 }
 
 FVector2D* __fastcall UGameViewportClient_GetMousePosition(UGameViewportClient* gameViewportClient, FVector2D* result)
@@ -143,6 +154,8 @@ void __fastcall Scaleform_GFx_MovieImpl_SetViewport(Scaleform::GFx::MovieImpl* m
     // Scale the viewport to make the UI bigger (which was previously placed in the middle of the screen by UGameViewportClient_GetViewportSize()).
     if (viewport->BufferHeight > kMaxUIHeight)
         viewport->Scale = kMaxUIHeight / viewport->BufferHeight;
+
+    s_currentScaleformViewportScale = viewport->Scale;
 
     g_Scaleform_GFx_MovieImpl_SetViewportOriginal(movieImpl, viewport);
 }

@@ -40,6 +40,13 @@ struct FColor
 
 static_assert(sizeof(FColor) == 4);
 
+struct FFontRenderInfo
+{
+    char data[48];
+};
+
+static_assert(sizeof(FFontRenderInfo) == 48);
+
 //
 // --- Objects (U-prefixed) ---
 //
@@ -51,9 +58,26 @@ struct UObject
 
 static_assert(sizeof(UObject) == 96);
 
+struct UComponent : UObject
+{
+    char componentData[16];
+};
+
+static_assert(sizeof(UComponent) == 112);
+
+struct UActorComponent : UComponent
+{
+    char actorComponentData[24];
+};
+
+static_assert(sizeof(UActorComponent) == 136);
+
+struct UFont;
+struct UTexture2D;
+
 struct UCanvas : UObject
 {
-    void* Font;             // UFont
+    UFont* Font;
     float OrgX;
     float OrgY;
     float ClipX;
@@ -71,7 +95,7 @@ struct UCanvas : UObject
     char padA8[8];
     FPlane ColorModulate;   // FPlane
     char padC0[8];
-    void* DefaultTexture;   // UTexture2D
+    UTexture2D* DefaultTexture;
 };
 
 static_assert(sizeof(UCanvas) == 208);
