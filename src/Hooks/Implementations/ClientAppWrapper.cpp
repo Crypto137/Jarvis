@@ -1,4 +1,4 @@
-#include "Hooks/ClientAppWrapper.h"
+#include "Hooks/Implementations/ClientAppWrapper.h"
 
 #include <cstdio>
 #include <string>
@@ -7,7 +7,7 @@
 #include "Gazillion/ClientGame/System/ClientAppSettingsPostCoreInit.h"
 #include "Gazillion/Core/String/String.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
-#include "Hooks/PakFileSystemWrapper.h"
+#include "Hooks/Implementations/PakFileSystemWrapper.h"
 #include "Systems/DataValidation.h"
 
 namespace Jarvis::ClientAppWrapper

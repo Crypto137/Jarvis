@@ -1,4 +1,4 @@
-#include "Hooks/WinApiWrapper.h"
+#include "Hooks/Implementations/WinApiWrapper.h"
 
 #include "Gazillion/Core/Tracing/Tracing.h"
 

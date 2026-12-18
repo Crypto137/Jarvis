@@ -41,14 +41,14 @@ add_library(jarvis SHARED
   src/GUI/Tabs/GameDatabase.cpp
   src/GUI/Tabs/Logging.cpp
   src/GUI/Tabs/XmlConfig.cpp
-  src/Hooks/ClientAppWrapper.cpp
   src/Hooks/Hooks.cpp
   src/Hooks/HookUtils.cpp
-  src/Hooks/ImGuiBridge.cpp
-  src/Hooks/PakFileSystemWrapper.cpp
-  src/Hooks/UIScaling.cpp
   src/Hooks/VersionInfo.cpp
-  src/Hooks/WinApiWrapper.cpp
+  src/Hooks/Implementations/ClientAppWrapper.cpp
+  src/Hooks/Implementations/ImGuiBridge.cpp
+  src/Hooks/Implementations/PakFileSystemWrapper.cpp
+  src/Hooks/Implementations/UIScaling.cpp
+  src/Hooks/Implementations/WinApiWrapper.cpp
   src/Systems/DataValidation.cpp
   src/Utils/Hashing.cpp
   ${IMGUI_DIR}/imgui.cpp

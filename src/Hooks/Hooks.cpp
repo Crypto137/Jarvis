@@ -7,6 +7,7 @@
 #include "windows.h"
 #include "MinHook.h"
 
+#include "Engine/D3D9.h"
 #include "Gazillion/ClientGame/ClientApp.h"
 #include "Gazillion/Core/CoreGazillion.h"
 #include "Gazillion/Core/Collections/Vector.h"
@@ -15,14 +16,13 @@
 #include "Gazillion/Game/GameDatabase/GameDatabasePaths.h"
 #include "GUI/GuiImpl.h"
 #include "GUI/GuiTabs.h"
-#include "Hooks/ClientAppWrapper.h"
-#include "Hooks/D3D9.h"
 #include "Hooks/HookUtils.h"
-#include "Hooks/ImGuiBridge.h"
-#include "Hooks/PakFileSystemWrapper.h"
-#include "Hooks/UIScaling.h"
 #include "Hooks/VersionInfo.h"
-#include "Hooks/WinApiWrapper.h"
+#include "Hooks/Implementations/ClientAppWrapper.h"
+#include "Hooks/Implementations/ImGuiBridge.h"
+#include "Hooks/Implementations/PakFileSystemWrapper.h"
+#include "Hooks/Implementations/UIScaling.h"
+#include "Hooks/Implementations/WinApiWrapper.h"
 
 namespace Gazillion
 {

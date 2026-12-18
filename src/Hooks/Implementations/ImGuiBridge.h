@@ -1,7 +1,7 @@
 #pragma once
 
+#include "Engine/D3D9.h"
 #include "GUI/GuiBase.h"
-#include "Hooks/D3D9.h"
 
 namespace Jarvis::ImGuiBridge
 {
