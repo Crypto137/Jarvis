@@ -46,8 +46,8 @@ struct UMarvelGFxFloatingNumberComp : UActorComponent
     // Renamed to Update() in 1.53.
     using OnUpdateScreenPositionFn = void (__fastcall *)(UMarvelGFxFloatingNumberComp* floatingNumberComp, UCanvas* Canvas, float RenderDelta);
 
-    int m_damageNumbersCount;
-    int m_uninitializedDamageTexts;
+    INT m_damageNumbersCount;
+    INT m_uninitializedDamageTexts;
     FColor Green;
     FColor Cyan;
     FColor Red;
@@ -60,16 +60,17 @@ struct UMarvelGFxFloatingNumberComp : UActorComponent
     UFont* defaultRussianFont;
     UFont* italicFont;
     FFontRenderInfo m_defaultFontRenderInfo;
-    float m_defaultFontScale;
-    float m_fontScale;
-    float m_damageNumberYOffset;
-    float m_damageToPlayerColorScaler;
-    float m_incomingPlayerDamageColorScalar;
+    FLOAT m_defaultFontScale;
+    FLOAT m_fontScale;
+    FLOAT m_damageNumberYOffset;
+    FLOAT m_damageToPlayerColorScaler;
+    FLOAT m_incomingPlayerDamageColorScalar;
     UTexture2D* critTexture;
     UTexture2D* superCritTexture;
     UTexture2D* lastHitTexture;
-    //unsigned int flags;                 // damageNumberMoveLeftOrRight, criticalNumberMoveLeftOrRight
-    // Flags don't fit in 296 bytes, sizes from UE3 metadata may be inaccurate, or the flags get rearranged somehow.
+    // Somehow this is 296 bytes on Windows (304 bytes on Mac as expected), some compiler voodoo is going on.
+    //BITFIELD damageNumberMoveLeftOrRight : 1;
+    //BITFIELD criticalNumberMoveLeftOrRight : 1;
 };
 
 static_assert(sizeof(UMarvelGFxFloatingNumberComp) == 296);

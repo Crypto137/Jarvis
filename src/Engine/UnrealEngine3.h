@@ -5,40 +5,70 @@
 // Game-specific structures belong in MarvelGame.h.
 
 //
+// -- Primitive Types ---
+//
+
+using BYTE = unsigned __int8;
+using WORD = unsigned __int16;
+using UINT = unsigned __int32;
+using QWORD = unsigned __int64;
+
+using SBYTE = __int8;
+using SWORD = __int16;
+using INT = __int32;
+using SQWORD = __int64;
+
+using FLOAT = float;
+using DOUBLE = double;
+
+using PTRINT = SQWORD;
+using UPTRINT = QWORD;
+
+using BITFIELD = unsigned long;
+
+//
 // --- Simple Types (F-prefixed) ---
 //
 
 struct FVector
 {
-    float X;
-    float Y;
-    float Z;
+    FLOAT X;
+    FLOAT Y;
+    FLOAT Z;
 };
 
 static_assert(sizeof(FVector) == 12);
 
 struct FPlane : FVector
 {
-    float W;
+    FLOAT W;
 };
 
 struct FVector2D
 {
-    float X;
-    float Y;
+    FLOAT X;
+    FLOAT Y;
 };
 
 static_assert(sizeof(FVector2D) == 8);
 
 struct FColor
 {
-    unsigned char R;
-    unsigned char G;
-    unsigned char B;
-    unsigned char A;
+    BYTE R;
+    BYTE G;
+    BYTE B;
+    BYTE A;
 };
 
 static_assert(sizeof(FColor) == 4);
+
+struct FName
+{
+    INT Index;  // NAME_INDEX
+    INT Number;
+};
+
+static_assert(sizeof(FName) == 8);
 
 struct FFontRenderInfo
 {
@@ -47,27 +77,62 @@ struct FFontRenderInfo
 
 static_assert(sizeof(FFontRenderInfo) == 48);
 
+struct FFrame;
+struct FStateFrame;
+struct FSceneInterface;
+struct FCanvas;
+struct FSceneView;
+
+//
+// --- Enums (E-prefixed) ---
+//
+
+using EObjectFlags = QWORD;
+
 //
 // --- Objects (U-prefixed) ---
 //
 
+struct ULinkerLoad;
+struct UClass;
+
 struct UObject
 {
-    char objectData[96];
+    void* __vftable;
+    UObject* HashNext;
+    EObjectFlags ObjectFlags;
+    UObject* HashOuterNext;
+    FStateFrame* StateFrame;
+    ULinkerLoad* _Linker;
+    PTRINT Index;
+    INT NetIndex;
+    UObject* Outer;
+    FName Name;
+    UClass* Class;
+    UObject* ObjectArchetype;
 };
 
 static_assert(sizeof(UObject) == 96);
 
 struct UComponent : UObject
 {
-    char componentData[16];
+    UClass* TemplateOwnerClass;
+    FName TemplateName;
 };
 
 static_assert(sizeof(UComponent) == 112);
 
+struct AActor;
+
 struct UActorComponent : UComponent
 {
-    char actorComponentData[24];
+    FSceneInterface* Scene;
+    AActor* Owner;
+    BITFIELD bAttached : 1;
+    BITFIELD bTickInEditor : 1;
+    BITFIELD bNeedsReattach : 1;
+    BITFIELD bNeedsUpdateTransform : 1;
+    BYTE TickGroup;
 };
 
 static_assert(sizeof(UActorComponent) == 136);
@@ -78,20 +143,21 @@ struct UTexture2D;
 struct UCanvas : UObject
 {
     UFont* Font;
-    float OrgX;
-    float OrgY;
-    float ClipX;
-    float ClipY;
-    float CurX;
-    float CurY;
-    float CurZ;
-    float CurYL;
+    FLOAT OrgX;
+    FLOAT OrgY;
+    FLOAT ClipX;
+    FLOAT ClipY;
+    FLOAT CurX;
+    FLOAT CurY;
+    FLOAT CurZ;
+    FLOAT CurYL;
     FColor DrawColor;
-    unsigned int Flags;     // bCenter, bNoSmooth
-    int SizeX;
-    int SizeY;
-    void* Canvas;           // FCanvas
-    void* SceneView;        // FSceneView
+    BITFIELD bCenter : 1;
+    BITFIELD bNoSmooth : 1;
+    INT SizeX;
+    INT SizeY;
+    FCanvas* Canvas;
+    FSceneView* SceneView;
     char padA8[8];
     FPlane ColorModulate;   // FPlane
     char padC0[8];
@@ -120,19 +186,19 @@ static_assert(sizeof(AActor) == 576);
 struct AHUD : AActor
 {
     char hudData[720];
-    float ConsoleMessagePosX;
-    float ConsoleMessagePosY;
+    FLOAT ConsoleMessagePosX;
+    FLOAT ConsoleMessagePosY;
     UCanvas* Canvas;
-    float LastHUDRenderTime;
-    float RenderDelta;
-    float SizeX;
-    float SizeY;
-    float CenterX;
-    float CenterY;
-    float RatioX;
-    float RatioY;
-    char DebugDisplay[16];
-    char KismetTextInfo[16];
+    FLOAT LastHUDRenderTime;
+    FLOAT RenderDelta;
+    FLOAT SizeX;
+    FLOAT SizeY;
+    FLOAT CenterX;
+    FLOAT CenterY;
+    FLOAT RatioX;
+    FLOAT RatioY;
+    char DebugDisplay[16];      // TArrayNoInit<FName>
+    char KismetTextInfo[16];    // TArrayNoInit<FKismetDrawTextInfo>
 };
 
 static_assert(sizeof(AHUD) == 1376);
