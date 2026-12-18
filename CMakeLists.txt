@@ -49,6 +49,8 @@ add_library(jarvis SHARED
   src/Hooks/UIScaling.cpp
   src/Hooks/VersionInfo.cpp
   src/Hooks/WinApiWrapper.cpp
+  src/Systems/DataValidation.cpp
+  src/Utils/Hashing.cpp
   ${IMGUI_DIR}/imgui.cpp
   ${IMGUI_DIR}/imgui_draw.cpp
   ${IMGUI_DIR}/imgui_tables.cpp

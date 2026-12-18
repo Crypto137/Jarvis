@@ -1,14 +1,48 @@
 #include "Hooks/ClientAppWrapper.h"
 
 #include <cstdio>
+#include <string>
 
 #include "version.h"
+#include "Gazillion/ClientGame/System/ClientAppSettingsPostCoreInit.h"
 #include "Gazillion/Core/String/String.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
 #include "Hooks/PakFileSystemWrapper.h"
+#include "Systems/DataValidation.h"
 
 namespace Jarvis::ClientAppWrapper
 {
+
+namespace
+{
+
+void UpdateDataValidationString(Gazillion::ClientAppSettingsPostCoreInit* clientConfig)
+{
+    if (!clientConfig)
+        return;
+
+    DataValidation::RefreshPakHashes();
+    std::vector<uint32_t> pakHashes = DataValidation::GetPakHashes();
+
+    std::string dataValidationString;
+    char buffer[128];
+    size_t count;
+    
+    count = snprintf(buffer, sizeof(buffer), "%s-%s", PROJECT_VERSION, PROJECT_GIT_COMMIT);
+    dataValidationString.append(buffer, count);
+
+    for (uint32_t crc : pakHashes)
+    {
+        count = snprintf(buffer, sizeof(buffer), "|%08x", crc);
+        dataValidationString.append(buffer, count);
+    }
+
+    // We use TwoFactorAuthName because it's an unused string field
+    // that's included in LoginDataPB and doesn't get reset after login.
+    clientConfig->TwoFactorAuthName = dataValidationString.c_str();
+}
+
+}  // namespace
 
 bool __fastcall Initialize(Gazillion::ClientApp* clientApp, const Gazillion::ClientAppInitSettings* settings)
 {
@@ -18,6 +52,8 @@ bool __fastcall Initialize(Gazillion::ClientApp* clientApp, const Gazillion::Cli
         PakFileSystemWrapper::g_PatchPakFileName = settings->args.GetOption("patchpak=", "patch.sip");
 
     bool result = g_InitializeOriginal(clientApp, settings);
+
+    UpdateDataValidationString(clientApp->m_clientAppSettingsPostCoreInit);
 
     Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "ClientAppWrapper initialized");
 
