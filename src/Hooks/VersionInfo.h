@@ -47,9 +47,12 @@ struct VersionInfoAddresses
     uint64_t UGameViewportClient_GetViewportSize;
     uint64_t Scaleform_GFx_MovieImpl_SetViewport;
 
+    // General bug fixes
+    uint64_t Scaleform_GFx_Loader_Destructor;   // Fix for crash on exit in 1.48
+
     // Windows API call fixes
-    uint64_t CryptImportKey;                // Encryption fix for legacy versions of Wine
-    uint64_t SetUnhandledExceptionFilter;   // Crash dump fix for 1.41-1.48
+    uint64_t CryptImportKey;                    // Encryption fix for legacy versions of Wine
+    uint64_t SetUnhandledExceptionFilter;       // Used to disable crash dump creation
 };
 
 struct VersionInfo

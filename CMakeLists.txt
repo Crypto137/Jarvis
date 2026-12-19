@@ -44,6 +44,7 @@ add_library(jarvis SHARED
   src/Hooks/Hooks.cpp
   src/Hooks/HookUtils.cpp
   src/Hooks/VersionInfo.cpp
+  src/Hooks/Implementations/BugFixes.cpp
   src/Hooks/Implementations/ClientAppWrapper.cpp
   src/Hooks/Implementations/ImGuiBridge.cpp
   src/Hooks/Implementations/PakFileSystemWrapper.cpp

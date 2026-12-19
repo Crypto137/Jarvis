@@ -18,6 +18,7 @@
 #include "GUI/GuiTabs.h"
 #include "Hooks/HookUtils.h"
 #include "Hooks/VersionInfo.h"
+#include "Hooks/Implementations/BugFixes.h"
 #include "Hooks/Implementations/ClientAppWrapper.h"
 #include "Hooks/Implementations/ImGuiBridge.h"
 #include "Hooks/Implementations/PakFileSystemWrapper.h"
@@ -84,6 +85,19 @@ void InitPointers()
     Gazillion::s_clientApp = HookUtils::GetPointer<Gazillion::ClientApp*>(s_versionInfo->addresses.s_clientApp);
     Gazillion::Core::s_singleton = HookUtils::GetPointer<Gazillion::Core*>(s_versionInfo->addresses.Core_s_singleton);
     Gazillion::GameDatabasePaths::s_singleton = HookUtils::GetPointer<Gazillion::GameDatabasePaths*>(s_versionInfo->addresses.GameDatabasePaths_s_singleton);
+}
+
+void InitBugFixes()
+{
+    assert(s_versionInfo);
+
+    void* scaleformGfxLoaderDestructor = HookUtils::GetPointer(s_versionInfo->addresses.Scaleform_GFx_Loader_Destructor);
+    if (scaleformGfxLoaderDestructor)
+    {
+        HookUtils::CreateDetour(scaleformGfxLoaderDestructor,
+            &BugFixes::Scaleform_GFx_Loader_Destructor,
+            &BugFixes::g_Scaleform_GFx_Loader_DestructorOriginal);
+    }
 }
 
 void InitClientAppWrapper()
@@ -313,6 +327,7 @@ void Init()
         s_minHookEnabled = true;
 
     InitPointers();
+    InitBugFixes();
     InitClientAppWrapper();
     InitPakFileSystemWrapper();
     InitUIScaling();

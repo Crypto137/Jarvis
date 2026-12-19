@@ -42,6 +42,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x140CACD70),  // UGameViewportClient_GetMousePosition
         RVA(0x140CAD4C0),  // UGameViewportClient_GetViewportSize
         RVA(0x14005D290),  // Scaleform_GFx_MovieImpl_SetViewport
+        RVA(0x1400315A0),  // Scaleform_GFx_Loader_Destructor
         RVA(0x141CDA090),  // CryptImportKey
         RVA(0x141CDA820),  // SetUnhandledExceptionFilter
     } },
@@ -71,6 +72,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x140CCDDE0),  // UGameViewportClient_GetMousePosition
         RVA(0x140CCE530),  // UGameViewportClient_GetViewportSize
         RVA(0x14005D380),  // Scaleform_GFx_MovieImpl_SetViewport
+        0,                 // Scaleform_GFx_Loader_Destructor
         RVA(0x141DBB090),  // CryptImportKey
         0,                 // SetUnhandledExceptionFilter
     } },
@@ -100,6 +102,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x14098F810),  // UGameViewportClient_GetMousePosition
         RVA(0x14098FF70),  // UGameViewportClient_GetViewportSize
         RVA(0x1418F2F60),  // Scaleform_GFx_MovieImpl_SetViewport
+        0,                 // Scaleform_GFx_Loader_Destructor
         0,                 // CryptImportKey
         0,                 // SetUnhandledExceptionFilter
     } },

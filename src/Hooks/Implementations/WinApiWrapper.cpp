@@ -18,8 +18,8 @@ LONG WINAPI UnhandledExceptionFilter(EXCEPTION_POINTERS*)
 
 LPTOP_LEVEL_EXCEPTION_FILTER WINAPI SetUnhandledExceptionFilter(LPTOP_LEVEL_EXCEPTION_FILTER lpTopLevelExceptionFilter)
 {
-    // 1.41-1.48 always crash on exit for the currently undetermined reason (probably something to do with destructor order execution).
-    // For now the fix is to hook SetUnhandledExceptionFilter and inject our custom filter that doesn't create a crash dump.
+    // This used to be the fix for the crash on exit issue in 1.48. This has since been properly resolved in BugFixes.cpp.
+    // Keeping this hook for now to prevent crash dumps from being created anyway, because they take space and are not very useful for us.
     return g_SetUnhandledExceptionFilterOriginal(UnhandledExceptionFilter);
 }
 
