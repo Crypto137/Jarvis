@@ -23,6 +23,7 @@
 #include "Hooks/Implementations/ImGuiBridge.h"
 #include "Hooks/Implementations/PakFileSystemWrapper.h"
 #include "Hooks/Implementations/UIScaling.h"
+#include "Hooks/Implementations/UnrealExtensions.h"
 #include "Hooks/Implementations/WinApiWrapper.h"
 
 namespace Gazillion
@@ -159,6 +160,19 @@ void InitPakFileSystemWrapper()
 
     Jarvis::PakFileSystemWrapper::g_PakFileSystem_GetModTime =
         static_cast<Gazillion::PakFileSystem::GetModTimeFn>(HookUtils::GetPointer(s_versionInfo->addresses.PakFileSystem_GetModTime));
+}
+
+void InitUnrealExtensions()
+{
+    assert(s_versionInfo);
+
+    void* appOnFailSHAVerification = HookUtils::GetPointer(s_versionInfo->addresses.appOnFailSHAVerification);
+    if (appOnFailSHAVerification)
+    {
+        HookUtils::CreateDetour(appOnFailSHAVerification,
+            &UnrealExtensions::appOnFailSHAVerification,
+            &UnrealExtensions::g_appOnFailSHAVerificationOriginal);
+    }
 }
 
 void InitUIScaling()

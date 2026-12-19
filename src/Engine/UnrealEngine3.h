@@ -1,5 +1,7 @@
 #pragma once
 
+#include <cstdint>
+
 // Contains generic Unreal Engine 3 structures.
 // This is based on build 10897, which is the one later versions of Marvel Heroes use.
 // Game-specific structures belong in MarvelGame.h.
@@ -8,16 +10,22 @@
 // -- Primitive Types ---
 //
 
-using BYTE = unsigned __int8;
-using WORD = unsigned __int16;
-using UINT = unsigned __int32;
-using QWORD = unsigned __int64;
+using BYTE = uint8_t;
+using WORD = uint16_t;
+using UINT = uint32_t;
+using QWORD = uint64_t;
 
-using SBYTE = __int8;
-using SWORD = __int16;
-using INT = __int32;
-using SQWORD = __int64;
+using SBYTE = int8_t;
+using SWORD = int16_t;
+using INT = int32_t;
+using SQWORD = int64_t;
 
+using ANSICHAR = char;
+using UNICHAR = wchar_t;
+using WCHAR = wchar_t;
+using TCHAR = UNICHAR;
+
+using UBOOL = UINT;
 using FLOAT = float;
 using DOUBLE = double;
 
@@ -202,3 +210,9 @@ struct AHUD : AActor
 };
 
 static_assert(sizeof(AHUD) == 1376);
+
+//
+// --- Functions
+//
+
+using appOnFailSHAVerificationFn = void (__fastcall *)(const TCHAR* FailedPathname, UBOOL bFailedDueToMissingHash);

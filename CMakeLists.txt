@@ -49,6 +49,7 @@ add_library(jarvis SHARED
   src/Hooks/Implementations/ImGuiBridge.cpp
   src/Hooks/Implementations/PakFileSystemWrapper.cpp
   src/Hooks/Implementations/UIScaling.cpp
+  src/Hooks/Implementations/UnrealExtensions.cpp
   src/Hooks/Implementations/WinApiWrapper.cpp
   src/Systems/DataValidation.cpp
   src/Utils/Hashing.cpp

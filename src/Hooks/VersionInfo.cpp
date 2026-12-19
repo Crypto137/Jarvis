@@ -34,6 +34,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x140583CE0),  // PakFileSystem_GetModTime
         RVA(0x140583DB0),  // PakFileSystem_LoadFromPak
         RVA(0x142B16888),  // GameDatabasePaths_s_singleton
+        RVA(0x1407B23B0),  // appOnFailSHAVerification
         RVA(0x1413E49E0),  // UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution
         RVA(0x14147B520),  // UMarvelGFxGameUI_UpdateActorComponentScreenLocation
         RVA(0x14149DC00),  // AMarvelHUD_ProjectFromGameToScreen
@@ -64,6 +65,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x140590330),  // PakFileSystem_GetModTime
         RVA(0x140590400),  // PakFileSystem_LoadFromPak
         RVA(0x142C4D4A0),  // GameDatabasePaths_s_singleton
+        RVA(0x1407D32D0),  // appOnFailSHAVerification
         RVA(0x141421B30),  // UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution
         RVA(0x1414C70D0),  // UMarvelGFxGameUI_UpdateActorComponentScreenLocation
         RVA(0x1414F4D70),  // AMarvelHUD_ProjectFromGameToScreen
@@ -94,6 +96,7 @@ constexpr VersionInfo s_knownVersions[] =
         RVA(0x14020FF00),  // PakFileSystem_GetModTime
         RVA(0x14020FFD0),  // PakFileSystem_LoadFromPak
         RVA(0x142BE8B38),  // GameDatabasePaths_s_singleton
+        RVA(0x140497C90),  // appOnFailSHAVerification
         RVA(0x14107FB10),  // UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution
         RVA(0x141142E30),  // UMarvelGFxGameUI_UpdateActorComponentScreenLocation
         0,                 // AMarvelHUD_ProjectFromGameToScreen
