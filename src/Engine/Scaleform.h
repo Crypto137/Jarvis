@@ -59,6 +59,19 @@ struct Loader : StateBag
     using DestructorFn = void (__fastcall *)(Loader* loader);
 };
 
+struct File
+{
+};
+
+struct FileOpenerBase : State
+{
+    using OpenFileFn = Scaleform::GFx::File* (__fastcall *)(FileOpenerBase* fileOpener, const char* ppath, int flags, int mode);
+};
+
+struct FileOpener : FileOpenerBase
+{
+};
+
 struct Viewport
 {
     int BufferWidth;
@@ -94,3 +107,13 @@ struct MovieImpl
 };
 
 }  // namespace Scaleform::GFx
+
+// Unreal Integration
+
+struct FGFxFile : Scaleform::GFx::File
+{
+};
+
+struct FGFxFileOpener : Scaleform::GFx::FileOpener
+{
+};

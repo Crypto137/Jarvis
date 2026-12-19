@@ -173,6 +173,14 @@ void InitUnrealExtensions()
             &UnrealExtensions::appOnFailSHAVerification,
             &UnrealExtensions::g_appOnFailSHAVerificationOriginal);
     }
+
+    void* fileOpenerOpenFile = HookUtils::GetPointer(s_versionInfo->addresses.FGFxFileOpener_OpenFile);
+    if (fileOpenerOpenFile)
+    {
+        HookUtils::CreateDetour(fileOpenerOpenFile,
+            &UnrealExtensions::FGFxFileOpener_OpenFile,
+            &UnrealExtensions::g_FGFxFileOpener_OpenFileOriginal);
+    }
 }
 
 void InitUIScaling()
@@ -344,6 +352,7 @@ void Init()
     InitBugFixes();
     InitClientAppWrapper();
     InitPakFileSystemWrapper();
+    InitUnrealExtensions();
     InitUIScaling();
     InitWinApiWrapper();
     

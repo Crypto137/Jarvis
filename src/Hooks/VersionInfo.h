@@ -39,6 +39,7 @@ struct VersionInfoAddresses
 
     // Unreal Extensions
     uint64_t appOnFailSHAVerification;
+    uint64_t FGFxFileOpener_OpenFile;
 
     // UI Scaling
     uint64_t UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution;
