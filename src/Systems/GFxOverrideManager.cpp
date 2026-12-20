@@ -64,15 +64,18 @@ bool GFxOverrideManager::ApplyOverride(const char*& path)
     }
 
     // No cached override, see if we need to create a new one.
-    char buffer[260];
-    snprintf(buffer, sizeof(buffer), "%s/%s", m_gfxRoot.c_str(), path + kPackagePrefix.size());
+    char diskPath[260];
+    snprintf(diskPath, sizeof(diskPath), "%s/%s", m_gfxRoot.c_str(), path + kPackagePrefix.size());
 
-    if (!std::filesystem::exists(buffer))
+    if (!std::filesystem::exists(diskPath))
         return false;
 
-    auto pair = m_overrides.emplace(hash, std::string(buffer));
+    auto pair = m_overrides.emplace(hash, std::string(diskPath));
     if (!pair.second)
-        return true;
+    {
+        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_WARNING, "[Jarvis.GFxOverrideManager]", TRACE_FLAG_CORE, "Failed to insert override for %s", path);
+        return false;
+    }
 
     pathOverride = pair.first->second.c_str();
     Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis.GFxOverrideManager]", TRACE_FLAG_CORE, "Found GFx override: %s => %s", path, pathOverride);
