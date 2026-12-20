@@ -81,4 +81,15 @@ uint32_t Crc32File(const char* filename)
     return crc;
 }
 
+uint32_t Djb2(const char* str)
+{
+    uint32_t hash = 5381;
+    unsigned char c;
+
+    while ((c = *str++) != 0)
+        hash = (hash << 5) + hash + c;
+
+    return hash;
+}
+
 }  // namespace Jarvis::Hashing

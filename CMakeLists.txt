@@ -52,6 +52,7 @@ add_library(jarvis SHARED
   src/Hooks/Implementations/UnrealExtensions.cpp
   src/Hooks/Implementations/WinApiWrapper.cpp
   src/Systems/DataValidation.cpp
+  src/Systems/GFxOverrideManager.cpp
   src/Utils/Hashing.cpp
   ${IMGUI_DIR}/imgui.cpp
   ${IMGUI_DIR}/imgui_draw.cpp

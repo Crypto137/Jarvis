@@ -9,6 +9,7 @@
 #include "Gazillion/Core/Tracing/Tracing.h"
 #include "Hooks/Implementations/PakFileSystemWrapper.h"
 #include "Systems/DataValidation.h"
+#include "Systems/GFxOverrideManager.h"
 
 namespace Jarvis::ClientAppWrapper
 {
@@ -54,6 +55,7 @@ bool __fastcall Initialize(Gazillion::ClientApp* clientApp, const Gazillion::Cli
     bool result = g_InitializeOriginal(clientApp, settings);
 
     UpdateDataValidationString(clientApp->m_clientAppSettingsPostCoreInit);
+    GFxOverrideManager::Instance().Initialize();
 
     Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "ClientAppWrapper initialized");
 

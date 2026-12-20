@@ -1,6 +1,7 @@
 #include "Hooks/Implementations/UnrealExtensions.h"
 
 #include "Gazillion/Core/Tracing/Tracing.h"
+#include "Systems/GFxOverrideManager.h"
 
 namespace Jarvis::UnrealExtensions
 {
@@ -14,8 +15,10 @@ void __fastcall appOnFailSHAVerification(const TCHAR* FailedPathname, UBOOL bFai
 
 Scaleform::GFx::File* __fastcall FGFxFileOpener_OpenFile(Scaleform::GFx::FileOpenerBase* fileOpener, const char* ppath, int flags, int mode)
 {
-    // TODO: Use this hook to rewrite file paths to GFx file overrides to replace them without modifying UPKs.
-    //Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "FGFxFileOpener::OpenFile() %s", ppath);
+    //Gazillion::Tracing::OutputToLog(TRACE_LEVEL_VERBOSE, "[Jarvis]", TRACE_FLAG_CORE, "FGFxFileOpener::OpenFile() %s", ppath);
+
+    GFxOverrideManager::Instance().ApplyOverride(ppath);
+
     return g_FGFxFileOpener_OpenFileOriginal(fileOpener, ppath, flags, mode);
 }
 
