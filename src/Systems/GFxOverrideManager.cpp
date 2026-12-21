@@ -24,7 +24,7 @@ bool GFxOverrideManager::Initialize()
     m_enabled = false;
     m_overrides.clear();
 
-    Gazillion::GameDatabasePaths* paths = *Gazillion::GameDatabasePaths::s_singleton;
+    Gazillion::GameDatabasePaths* paths = Gazillion::GameDatabasePaths::Singleton();
     if (!paths)
         return false;
 
