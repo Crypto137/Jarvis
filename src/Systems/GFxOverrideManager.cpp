@@ -5,9 +5,9 @@
 #include <string>
 #include <string_view>
 
+#include "Core/Utils/Hashing.h"
 #include "Gazillion/Game/GameDatabase/GameDatabasePaths.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
-#include "Utils/Hashing.h"
 
 namespace Jarvis
 {

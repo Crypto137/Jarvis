@@ -5,6 +5,7 @@
 #include "Gazillion/Core/System/Time.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
 #include "Gazillion/Game/GameDatabase/GameDatabasePaths.h"
+#include "Systems/JarvisConfig.h"
 
 namespace Jarvis::PakFileSystemWrapper
 {
@@ -18,14 +19,16 @@ bool s_patchPakEnabled = false;
 
 bool GetPatchPakPath(char* buffer, size_t len)
 {
-    if (!g_PatchPakFileName)
+    const JarvisConfig& config = JarvisConfig::Instance();
+
+    if (!config.IsPatchPakEnabled())
         return false;
 
     Gazillion::GameDatabasePaths* paths = Gazillion::GameDatabasePaths::Singleton();
     if (!paths)
         return false;
 
-    snprintf(buffer, len, "%s/%s", paths->m_gameDataRootFullPath.ToAnsi(), g_PatchPakFileName);
+    snprintf(buffer, len, "%s/%s", paths->m_gameDataRootFullPath.ToAnsi(), config.GetPatchPakName());
     return true;
 }
 

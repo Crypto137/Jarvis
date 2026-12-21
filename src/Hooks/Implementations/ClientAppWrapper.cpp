@@ -7,9 +7,9 @@
 #include "Gazillion/ClientGame/System/ClientAppSettingsPostCoreInit.h"
 #include "Gazillion/Core/String/String.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
-#include "Hooks/Implementations/PakFileSystemWrapper.h"
 #include "Systems/DataValidation.h"
 #include "Systems/GFxOverrideManager.h"
+#include "Systems/JarvisConfig.h"
 
 namespace Jarvis::ClientAppWrapper
 {
@@ -47,10 +47,7 @@ void UpdateDataValidationString(Gazillion::ClientAppSettingsPostCoreInit* client
 
 bool __fastcall Initialize(Gazillion::ClientApp* clientApp, const Gazillion::ClientAppInitSettings* settings)
 {
-    // Get patchpak option for PakFileSystemWrapper. We need to do this here, because the
-    // s_clientApp global pointer is not assigned until after PakFileSystem configuration is done.
-    if (settings->args.ContainsOption("patchpak"))
-        PakFileSystemWrapper::g_PatchPakFileName = settings->args.GetOption("patchpak=", "patch.sip");
+    JarvisConfig::Instance().UpdateFromCommandLine(settings->args);
 
     bool result = g_InitializeOriginal(clientApp, settings);
 

@@ -31,6 +31,7 @@ add_subdirectory("${MINHOOK_DIR}")
 
 add_library(jarvis SHARED
   src/dllmain.cpp
+  src/Core/Utils/Hashing.cpp
   src/Gazillion/Core/CommandLineArgs.cpp
   src/GUI/GuiImpl.cpp
   src/GUI/GuiTabs.cpp
@@ -53,7 +54,7 @@ add_library(jarvis SHARED
   src/Hooks/Implementations/WinApiWrapper.cpp
   src/Systems/DataValidation.cpp
   src/Systems/GFxOverrideManager.cpp
-  src/Utils/Hashing.cpp
+  src/Systems/JarvisConfig.cpp
   ${IMGUI_DIR}/imgui.cpp
   ${IMGUI_DIR}/imgui_draw.cpp
   ${IMGUI_DIR}/imgui_tables.cpp

@@ -4,30 +4,22 @@
 #include <map>
 #include <string>
 
+#include "Core/Singleton.h"
+
 namespace Jarvis
 {
 
-class GFxOverrideManager
+class GFxOverrideManager : public Singleton<GFxOverrideManager>
 {
+    friend class Singleton<GFxOverrideManager>;
+
 public:
-    GFxOverrideManager(const GFxOverrideManager&) = delete;
-    GFxOverrideManager& operator=(const GFxOverrideManager&) = delete;
-    GFxOverrideManager(GFxOverrideManager&&) = delete;
-    GFxOverrideManager& operator=(GFxOverrideManager&&) = delete;
-
-    static GFxOverrideManager& Instance()
-    {
-        static GFxOverrideManager instance;
-        return instance;
-    }
-
     bool Initialize();
 
     bool ApplyOverride(const char*& path);
 
 private:
     GFxOverrideManager();
-    ~GFxOverrideManager() = default;
 
     const char* GetCachedPathOverride(uint32_t hash);
 

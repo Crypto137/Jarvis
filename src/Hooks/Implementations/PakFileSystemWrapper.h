@@ -5,8 +5,6 @@
 namespace Jarvis::PakFileSystemWrapper
 {
 
-inline const char* g_PatchPakFileName = nullptr;
-
 inline Gazillion::PakFileSystem::ConfigureFn g_PakFileSystem_Configure = nullptr;
 inline Gazillion::PakFileSystem::GetModTimeFn g_PakFileSystem_GetModTime = nullptr;
 inline Gazillion::PakFileSystem::LoadFromPakFn g_PakFileSystem_LoadFromPak = nullptr;
