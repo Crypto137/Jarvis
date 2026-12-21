@@ -2,8 +2,12 @@
 
 #include "GUI/GuiImpl.h"
 
-#define GUI_TAB_DECLARE(tabName) namespace Jarvis::GuiTabs::tabName { void Draw(); }
-#define GUI_TAB_REGISTER(tabName) gui.RegisterTab({ #tabName, &tabName::Draw });
+#define GUI_TAB_DECLARE(tabName) namespace tabName { void Draw(); }
+#define GUI_TAB_REGISTER(tabName) gui.RegisterTab({ #tabName, &tabName::Draw, false });
+#define GUI_TAB_REGISTER_DEV(tabName) gui.RegisterTab({ #tabName, &tabName::Draw, true });
+
+namespace Jarvis::GuiTabs
+{
 
 GUI_TAB_DECLARE(About)
 GUI_TAB_DECLARE(Core)
@@ -13,20 +17,17 @@ GUI_TAB_DECLARE(GameDatabase)
 GUI_TAB_DECLARE(Logging)
 GUI_TAB_DECLARE(XmlConfig)
 
-namespace Jarvis::GuiTabs
-{
-
 void Initialize()
 {
     GuiImpl& gui = GuiImpl::Instance();
     gui.ClearTabs();
 
     GUI_TAB_REGISTER(Dashboard)
-    GUI_TAB_REGISTER(Logging)
-    GUI_TAB_REGISTER(XmlConfig)
-    GUI_TAB_REGISTER(Core)
-    GUI_TAB_REGISTER(GameDatabase)
-    GUI_TAB_REGISTER(Game)
+    GUI_TAB_REGISTER_DEV(Logging)
+    GUI_TAB_REGISTER_DEV(XmlConfig)
+    GUI_TAB_REGISTER_DEV(Core)
+    GUI_TAB_REGISTER_DEV(GameDatabase)
+    GUI_TAB_REGISTER_DEV(Game)
     GUI_TAB_REGISTER(About)
 }
 

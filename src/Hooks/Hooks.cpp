@@ -25,6 +25,7 @@
 #include "Hooks/Implementations/UIScaling.h"
 #include "Hooks/Implementations/UnrealExtensions.h"
 #include "Hooks/Implementations/WinApiWrapper.h"
+#include "Systems/JarvisConfig.h"
 
 namespace Gazillion
 {
@@ -62,6 +63,8 @@ bool DetectVersionInfo()
     const VersionInfo* versionInfo = GetVersionInfo(timestamp, sizeOfImage);
     if (!versionInfo)
         return false;
+
+    JarvisConfig::Instance().SetGameVersion(versionInfo->name);
 
     s_versionInfo = versionInfo;
     return true;

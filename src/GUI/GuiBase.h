@@ -5,8 +5,6 @@
 namespace Jarvis
 {
 
-struct VersionInfo;
-
 class GuiBase
 {
 public:
