@@ -68,6 +68,20 @@ struct ClientGameSettings : GameSettings
 
 struct ClientGame : Game
 {
+    enum VTableSlot
+    {
+        eVTS_LastParentSlot = Game::eVTS_Last,
+
+        eVTS_GetBotId,
+#if GAME_VERSION >= 52
+        eVTS_IsBotGame,
+#endif
+#if GAME_VERSION >= 53
+        eVTS_ShowItemAffixCompare,
+#endif
+        eVTS_ShowItemAffixRollRange,
+    };
+
     using LeaderboardMapKey = std::pair<PrototypeGuid, uint64_t>;
 
 #if GAME_VERSION >= 53

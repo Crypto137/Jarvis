@@ -22,6 +22,8 @@ struct GameNotificationManager;
 struct GameDialogManager;
 struct ArchiveMessageHandler;
 
+struct LiveTuningData;
+
 struct GameSettings
 {
     uint32_t flags;
@@ -35,7 +37,38 @@ static_assert(sizeof(GameSettings) == 9272);
 
 struct Game
 {
-    void** __vftable /*VFT*/;
+    enum VTableSlot
+    {
+        eVTS_rtti_dummy,
+        eVTS_getRTTI,
+        eVTS_Destructor,
+        eVTS_IsServerGame,
+        eVTS_ToString,
+        eVTS_GetCurrentServerGameId,
+        eVTS_Update,
+        eVTS_AllocateEntity,
+        eVTS_DeallocateEntity,
+        eVTS_AllocatePower,
+        eVTS_AllocateRegion,
+        eVTS_DeallocateRegion,
+        eVTS_GetNetworkManager,
+        eVTS_GetLiveTuningData,
+        eVTS_SendUIMessage,
+        eVTS_ValidateAppendReport,
+        eVTS_GetCurrentRepId,
+        eVTS_AccessMessageHandlerHash,
+        eVTS_VerifyFailedForRepId,
+        eVTS_gameIdPrefix,
+        eVTS_doFixedTimeUpdate,
+
+        eVTS_Last = eVTS_doFixedTimeUpdate,
+    };
+
+    using GetLiveTuningDataFn = const LiveTuningData* (__fastcall *)(Game* game);
+
+    inline const LiveTuningData* GetLiveTuningData() { return static_cast<GetLiveTuningDataFn>(__vftable[eVTS_GetLiveTuningData])(this); }
+
+    void** __vftable;
     uint32_t m_status;
     uint32_t m_flags;
     TimeSpan m_fixedTimeBetweenUpdates;
