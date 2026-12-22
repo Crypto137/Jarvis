@@ -1,6 +1,6 @@
 # Jarvis
 
-Jarvis is a code extension mod for the Marvel Heroes game client.
+Jarvis is a code extension mod for the Marvel Heroes game client. It focuses on extending the game's modding capabilities, improving compatibility with modern hardware, and fixing various bugs.
 
 Supported client builds:
 
@@ -10,7 +10,41 @@ Supported client builds:
 
 - 1.53.0.203
 
-This project is currently very early in development and is intended to be used primarily for development purposes at this stage.
+## Setup
+
+1. Find your game client installation directory. If you are running the game through Steam, you can do this by right clicking the game in your Steam library and selecting `Manage` -> `Browse local files`.
+
+2. Find the game client's main executable located under `UnrealEngine3/Binaries/Win64` in the client's installation directory. The executable should be named `MarvelHeroesOmega.exe` for later versions of the game, and `MarvelHeroes2016.exe` for pre-BUE versions.
+
+3. Download the [latest release](https://github.com/Crypto137/Jarvis/releases) of Jarvis and extract it.
+
+4. In the release you extracted you should have three folders named `v48`, `v52`, and `v53`. Copy the `dinput8.dll` file from the one that matches your client version to the client's main executable folder. If you are not sure which one to pick, use `v52`.
+
+5. Run the game. If Jarvis is installed and running, you should see its version in the bottom left corner of the login screen.
+
+If you running the game on Linux using Proton, you also need to do the following:
+
+1. Right click the game in your Steam library and select `Properties...`.
+
+2. Add `WINEDLLOVERRIDES="dinput8=n,b" %command%` before your `-siteconfigurl` line.
+
+## Building
+
+This project is developed with building on Windows using Visual Studio in mind, other build environments are currently not supported out of the box.
+
+1. Install Visual Studio 2026 with "Desktop development with C++" enabled.
+
+2. Clone this repository. Make sure to do a recursive clone so that all submodules are included.
+
+3. Open the repository folder in Visual Studio and enable CMake integration if prompted.
+
+4. Wait for CMake to finish configuring.
+
+5. Select `dinput8.dll` as the build target.
+
+6. Select the build configuration that matches your client version.
+
+7. Run the build via `Build` -> `Build input8.dll` or by pressing `Ctrl+B`.
 
 ## Features
 
