@@ -1,3 +1,5 @@
+string(TIMESTAMP PROJECT_BUILD_TIME "%Y-%m-%d %H:%M:%S" UTC)
+
 set(PROJECT_GIT_BRANCH "unknown")
 set(PROJECT_GIT_COMMIT "unknown")
 
