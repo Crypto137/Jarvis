@@ -1,0 +1,43 @@
+#pragma once
+
+#include <cstdint>
+
+namespace Jarvis
+{
+
+constexpr uint32_t kCurrentApiVersion = 1;
+
+enum PluginInitResult
+{
+    eJPIR_Success,
+    eJPIR_GenericFailure,
+};
+
+struct PluginMetadata
+{
+    char name[64];
+    char version[32];
+    char developer[32];
+    char description[256];
+    uint64_t supportedGameVersions;
+};
+
+struct PluginApi
+{
+    void* (*GetPointer)(uint64_t rva);
+    bool (*Read)(const void* target, void* out, size_t size);
+
+    bool (*CreateHook)(void* target, void* detour, void** original);
+    bool (*QueueEnableHook)(void* target);
+    bool (*QueueDisableHook)(void* target);
+    bool (*ApplyQueued)();
+};
+
+struct PluginInitData
+{
+    uint32_t version;
+    PluginMetadata* metadata;
+    const PluginApi* api;
+};
+
+}  // namespace Jarvis

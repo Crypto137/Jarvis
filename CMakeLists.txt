@@ -52,6 +52,7 @@ add_library(jarvis SHARED
   src/Hooks/Implementations/UIScaling.cpp
   src/Hooks/Implementations/UnrealExtensions.cpp
   src/Hooks/Implementations/WinApiWrapper.cpp
+  src/Plugins/PluginApiImpl.cpp
   src/Systems/DataValidation.cpp
   src/Systems/GFxOverrideManager.cpp
   src/Systems/JarvisConfig.cpp
