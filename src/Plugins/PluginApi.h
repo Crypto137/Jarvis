@@ -9,8 +9,11 @@ constexpr uint32_t kCurrentApiVersion = 1;
 
 enum PluginInitResult
 {
-    eJPIR_Success,
-    eJPIR_GenericFailure,
+    ePIR_Success,
+    ePIR_GenericFailure,
+    ePIR_IncompatibleApiVersion,
+    ePIR_IncompatibleGameVersion,
+    ePIR_IncompatibleServer,
 };
 
 struct PluginMetadata
@@ -19,7 +22,6 @@ struct PluginMetadata
     char version[32];
     char developer[32];
     char description[256];
-    uint64_t supportedGameVersions;
 };
 
 struct PluginApi
@@ -35,9 +37,10 @@ struct PluginApi
 
 struct PluginInitData
 {
-    uint32_t version;
-    PluginMetadata* metadata;
+    uint32_t apiVersion;
+    uint32_t gameVersion;
     const PluginApi* api;
+    PluginMetadata* metadata;
 };
 
 }  // namespace Jarvis
