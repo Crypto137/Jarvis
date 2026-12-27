@@ -29,7 +29,7 @@ struct PluginApi
     void* (*GetPointer)(uint64_t rva);
     bool (*Read)(const void* target, void* out, size_t size);
 
-    // Hook modification should happen only on the threads that call JarvisPlugin_Init and JarvisPlugin_Shutdown.
+    // Hook modification calls work only on the threads that call JarvisPlugin_Init and JarvisPlugin_Shutdown.
     bool (*CreateHook)(void* target, void* detour, void** original);
     bool (*RemoveHook)(void* target);
     bool (*QueueEnableHook)(void* target);

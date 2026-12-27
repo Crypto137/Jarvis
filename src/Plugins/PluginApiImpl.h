@@ -1,5 +1,7 @@
 #pragma once
 
+#include <thread>
+
 #include "Plugins/PluginApi.h"
 
 namespace Jarvis::PluginApiImpl
@@ -23,6 +25,29 @@ inline PluginApi g_Instance =
     &QueueEnableHook,
     &QueueDisableHook,
     &ApplyQueued,
+};
+
+inline thread_local bool s_isHookThread = false;
+
+class HookThreadScope
+{
+public:
+    HookThreadScope()
+    {
+        m_prev = s_isHookThread;
+        s_isHookThread = true;
+    }
+
+    ~HookThreadScope()
+    {
+        s_isHookThread = m_prev;
+    }
+
+    HookThreadScope(const HookThreadScope&) = delete;
+    HookThreadScope& operator=(const HookThreadScope&) = delete;
+
+private:
+    bool m_prev;
 };
 
 }  // Jarvis::PluginApiImpl

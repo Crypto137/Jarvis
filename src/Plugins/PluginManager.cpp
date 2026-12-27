@@ -70,6 +70,7 @@ void PluginManager::Initialize()
 void PluginManager::Shutdown()
 {
     std::unique_lock<std::mutex>(m_pluginsMutex);
+    PluginApiImpl::HookThreadScope hookScope;
 
     while (!m_plugins.empty())
     {
@@ -119,7 +120,11 @@ PluginInitResult PluginManager::LoadPlugin(const std::wstring& filePath)
         initData.api = &PluginApiImpl::g_Instance;
         initData.metadata = &metadata;
         
-        result = initFunc(&initData);
+        {
+            PluginApiImpl::HookThreadScope hookScope;
+            result = initFunc(&initData);
+        }
+
         if (result)
             goto cleanup;
 
