@@ -1,5 +1,6 @@
 #include "Plugins/PluginManager.h"
 
+#include <cstdio>
 #include <string>
 #include <string_view>
 
@@ -7,6 +8,7 @@
 
 #include "Gazillion/Core/Tracing/Tracing.h"
 #include "Plugins/PluginApiImpl.h"
+#include "Systems/JarvisConfig.h"
 
 namespace Jarvis
 {
@@ -97,8 +99,13 @@ PluginInitResult PluginManager::LoadPlugin(const std::wstring& filePath)
 
     {
         PluginMetadata metadata{};
-        PluginInitData initData = { kCurrentApiVersion, GAME_VERSION, &PluginApiImpl::g_Instance, &metadata };
 
+        PluginInitData initData{};
+        initData.apiVersion = kCurrentApiVersion;
+        std::snprintf(initData.gameVersion, sizeof(initData.gameVersion), JarvisConfig::Instance().GetGameVersion());
+        initData.api = &PluginApiImpl::g_Instance;
+        initData.metadata = &metadata;
+        
         result = initFunc(&initData);
         if (result)
             goto cleanup;

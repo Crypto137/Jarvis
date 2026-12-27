@@ -38,7 +38,7 @@ struct PluginApi
 struct PluginInitData
 {
     uint32_t apiVersion;
-    uint32_t gameVersion;
+    char gameVersion[16];
     const PluginApi* api;
     PluginMetadata* metadata;
 };
