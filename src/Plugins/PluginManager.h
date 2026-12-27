@@ -1,5 +1,6 @@
 #pragma once
 
+#include <mutex>
 #include <string>
 #include <vector>
 
@@ -15,6 +16,8 @@ public:
     void Initialize();
     void Shutdown();
 
+    void GetPluginMetadata(std::vector<PluginMetadata>& pluginMetadata);
+
 private:
     struct PluginEntry
     {
@@ -25,6 +28,7 @@ private:
     PluginInitResult LoadPlugin(const std::wstring& filePath);
 
     std::vector<PluginEntry> m_plugins;
+    std::mutex m_pluginsMutex;
 };
 
 }  // namespace jarvis

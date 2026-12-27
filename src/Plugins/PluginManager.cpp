@@ -69,6 +69,8 @@ void PluginManager::Initialize()
 
 void PluginManager::Shutdown()
 {
+    std::unique_lock<std::mutex>(m_pluginsMutex);
+
     while (!m_plugins.empty())
     {
         auto& plugin = m_plugins.back();
@@ -78,6 +80,17 @@ void PluginManager::Shutdown()
         Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Unloaded plugin: %s", plugin.metadata.name);
 
         m_plugins.pop_back();
+    }
+}
+
+void PluginManager::GetPluginMetadata(std::vector<PluginMetadata>& pluginMetadata)
+{
+    std::unique_lock<std::mutex>(m_pluginsMutex);
+
+    pluginMetadata.reserve(m_plugins.size());
+    for (auto& plugin : m_plugins)
+    {
+        pluginMetadata.push_back(plugin.metadata);
     }
 }
 
@@ -110,7 +123,10 @@ PluginInitResult PluginManager::LoadPlugin(const std::wstring& filePath)
         if (result)
             goto cleanup;
 
-        m_plugins.push_back({ metadata, shutdownFunc });
+        {
+            std::unique_lock<std::mutex>(m_pluginsMutex);
+            m_plugins.push_back({ metadata, shutdownFunc });
+        }
 
         Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Loaded plugin: %s (%s) by %s",
             metadata.name, metadata.version, metadata.developer);

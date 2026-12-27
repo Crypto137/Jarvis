@@ -41,6 +41,7 @@ add_library(jarvis SHARED
   src/GUI/Tabs/Game.cpp
   src/GUI/Tabs/GameDatabase.cpp
   src/GUI/Tabs/Logging.cpp
+  src/GUI/Tabs/Plugins.cpp
   src/GUI/Tabs/XmlConfig.cpp
   src/Hooks/Hooks.cpp
   src/Hooks/HookUtils.cpp
