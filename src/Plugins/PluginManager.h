@@ -19,8 +19,10 @@ private:
     struct PluginEntry
     {
         PluginMetadata metadata;
-        void (*OnShutdown)();
+        PluginShutdownFunc onShutdown;
     };
+
+    PluginInitResult LoadPlugin(const std::wstring& filePath);
 
     std::vector<PluginEntry> m_plugins;
 };

@@ -43,4 +43,8 @@ struct PluginInitData
     PluginMetadata* metadata;
 };
 
+typedef PluginInitResult (*PluginInitFunc)(PluginInitData* initData);
+
+typedef void (*PluginShutdownFunc)();
+
 }  // namespace Jarvis
