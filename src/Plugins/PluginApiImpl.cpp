@@ -17,22 +17,27 @@ bool Read(const void* target, void* out, size_t size)
     return HookUtils::Read(target, out, size);
 }
 
-bool __fastcall CreateHook(void* target, void* detour, void** original)
+bool CreateHook(void* target, void* detour, void** original)
 {
     return MH_CreateHook(target, detour, original) == MH_OK;
 }
 
-bool __fastcall QueueEnableHook(void* target)
+bool RemoveHook(void* target)
+{
+    return MH_RemoveHook(target) == MH_OK;
+}
+
+bool QueueEnableHook(void* target)
 {
     return MH_QueueEnableHook(target) == MH_OK;
 }
 
-bool __fastcall QueueDisableHook(void* target)
+bool QueueDisableHook(void* target)
 {
     return MH_QueueDisableHook(target) == MH_OK;
 }
 
-bool __fastcall ApplyQueued()
+bool ApplyQueued()
 {
     return MH_ApplyQueued() == MH_OK;
 }

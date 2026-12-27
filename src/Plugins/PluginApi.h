@@ -31,6 +31,7 @@ struct PluginApi
 
     // Hook modification should happen only on the threads that call JarvisPlugin_Init and JarvisPlugin_Shutdown.
     bool (*CreateHook)(void* target, void* detour, void** original);
+    bool (*RemoveHook)(void* target);
     bool (*QueueEnableHook)(void* target);
     bool (*QueueDisableHook)(void* target);
     bool (*ApplyQueued)();
