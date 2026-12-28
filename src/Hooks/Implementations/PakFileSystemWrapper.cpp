@@ -39,7 +39,7 @@ bool __fastcall PakFileSystem_Configure(Gazillion::PakFileSystem* pakFileSystem,
     char patchPakPath[260];
     if (GetPatchPakPath(patchPakPath, sizeof(patchPakPath)))
     {
-        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "PakFileSystem::Configure(): PatchPak = %s", patchPakPath);
+        GTraceInformation("[Jarvis]", "PakFileSystem::Configure(): PatchPak = %s", patchPakPath);
         
         Gazillion::String path{};
         path.m_ExternalBuffer = patchPakPath;
@@ -59,9 +59,7 @@ void* __fastcall PakFileSystem_LoadFromPak(Gazillion::PakFileSystem* pakFileSyst
         Gazillion::DateTime modTime;
         if (g_PakFileSystem_GetModTime(pakFileSystem, fname, &modTime, kPatchPakId))
         {
-            Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]",
-                TRACE_FLAG_CORE, "PakFileSystem::LoadFromPak(): Loading patched file (fname = %s)", fname->ToAnsi());
-
+            GTraceInformation("[Jarvis]", "PakFileSystem::LoadFromPak(): Loading patched file (fname = %s)", fname->ToAnsi());
             return g_PakFileSystem_LoadFromPak(pakFileSystem, fname, flags, kPatchPakId);
         }
     }

@@ -86,8 +86,7 @@ void PluginManager::Initialize()
         {
             std::string fileName = WideCharToString(findData.cFileName);
             const char* resultText = Gazillion::IO::LookupValueToName<int>(result, s_pluginInitResultLookupTable, nullptr);
-            Gazillion::Tracing::OutputToLog(TRACE_LEVEL_WARNING, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Failed to load %s: %s (result code %d)",
-                fileName.c_str(), resultText, result);
+            GTraceWarning("[Jarvis.PluginManager]", "Failed to load %s: %s (result code %d)", fileName.c_str(), resultText, result);
         }
 
     } while (FindNextFileW(hFind, &findData));
@@ -106,7 +105,7 @@ void PluginManager::Shutdown()
         if (plugin.onShutdown)
             plugin.onShutdown();
 
-        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Unloaded plugin: %s", plugin.metadata.name);
+        GTraceInformation("[Jarvis.PluginManager]", "Unloaded plugin: %s", plugin.metadata.name);
 
         m_plugins.pop_back();
     }
@@ -162,7 +161,7 @@ PluginInitResult PluginManager::LoadPlugin(const std::wstring& filePath)
             m_plugins.push_back({ metadata, shutdownFunc });
         }
 
-        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Loaded plugin: %s (%s) by %s",
+        GTraceInformation("[Jarvis.PluginManager]", "Loaded plugin: %s (%s) by %s",
             metadata.name, metadata.version, metadata.developer);
 
         return ePIR_Success;

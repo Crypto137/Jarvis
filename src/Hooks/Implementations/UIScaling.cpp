@@ -16,16 +16,6 @@ void __fastcall UMarvelGFxFrontEnd_VideoSettings_GetOptionValues_Resolution(UMar
     // We patch these values here in the video settings object here before they
     // get passed to the UI code.
 
-    /*
-    // quick and dirty way to find offsets for unknown versions
-    for (int i = 0; i < 512; ++i)
-    {
-        float value = static_cast<float*>(videoSettings)[i];
-        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "[%d] = %f", i, value);
-    }
-    return;
-    */
-
     videoSettings->MAX_RESOLUTION.X = 7680.0f;
     videoSettings->MAX_RESOLUTION.Y = 4320.0f;
 

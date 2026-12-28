@@ -15,7 +15,7 @@ void __fastcall appOnFailSHAVerification(const TCHAR* FailedPathname, UBOOL bFai
 
 Scaleform::GFx::File* __fastcall FGFxFileOpener_OpenFile(Scaleform::GFx::FileOpenerBase* fileOpener, const char* ppath, int flags, int mode)
 {
-    //Gazillion::Tracing::OutputToLog(TRACE_LEVEL_VERBOSE, "[Jarvis]", TRACE_FLAG_CORE, "FGFxFileOpener::OpenFile() %s", ppath);
+    //GTraceVerbose("[Jarvis]", "FGFxFileOpener::OpenFile() %s", ppath);
 
     GFxOverrideManager::Instance().ApplyOverride(ppath);
 

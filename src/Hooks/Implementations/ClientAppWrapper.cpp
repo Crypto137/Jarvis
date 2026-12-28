@@ -57,7 +57,7 @@ bool __fastcall Initialize(Gazillion::ClientApp* clientApp, const Gazillion::Cli
 
     PluginManager::Instance().Initialize();
 
-    Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "ClientAppWrapper initialized");
+    GTraceInformation("[Jarvis]", "ClientAppWrapper initialized");
 
     return result;
 }
@@ -84,7 +84,7 @@ Gazillion::SiteConfig::SiteConfigErrorCode __fastcall GetSiteConfigFromWeb(Gazil
         siteConfig->AuthServerPort = args.GetOption("authserverport=", siteConfig->AuthServerPort.ToAnsi());
         siteConfig->AuthServerUrl = args.GetOption("authurl=", siteConfig->AuthServerUrl.ToAnsi());
 
-        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "Applied auth server override: %s:%s%s",
+        GTraceInformation("[Jarvis]", "Applied auth server override: %s:%s%s",
             siteConfig->AuthServerAddress.ToAnsi(),
             siteConfig->AuthServerPort.ToAnsi(),
             siteConfig->AuthServerUrl.ToAnsi());

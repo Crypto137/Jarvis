@@ -66,3 +66,14 @@ inline OutputToLogFn OutputToLog = nullptr;
 }  // namespace Tracing
 
 }  // namespace Gazillion
+
+// These are macros rather than functions to avoid messing around with variadic arguments.
+#define GTrace(level, category, format, ...) if (Gazillion::Tracing::OutputToLog) { Gazillion::Tracing::OutputToLog(level, category, TRACE_FLAG_CORE, format, __VA_ARGS__); }
+
+#define GTraceCritical(category, format, ...) GTrace(TRACE_LEVEL_CRITICAL, category, format, __VA_ARGS__)
+#define GTraceError(category, format, ...) GTrace(TRACE_LEVEL_ERROR, category, format, __VA_ARGS__)
+#define GTraceWarning(category, format, ...) GTrace(TRACE_LEVEL_WARNING, category, format, __VA_ARGS__)
+#define GTraceInformation(category, format, ...) GTrace(TRACE_LEVEL_INFORMATION, category, format, __VA_ARGS__)
+#define GTraceVerbose(category, format, ...) GTrace(TRACE_LEVEL_VERBOSE, category, format, __VA_ARGS__)
+#define GTraceExtraVerbose(category, format, ...) GTrace(TRACE_LEVEL_EXTRA_VERBOSE, category, format, __VA_ARGS__)
+#define GTraceExtraDebug(category, format, ...) GTrace(TRACE_LEVEL_DEBUG, category, format, __VA_ARGS__)

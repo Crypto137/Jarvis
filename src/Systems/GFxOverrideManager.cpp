@@ -35,7 +35,7 @@ bool GFxOverrideManager::Initialize()
     {
         m_gfxRoot = gfxRoot;
         m_enabled = true;
-        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis.GFxOverrideManager]", TRACE_FLAG_CORE, "Found GFx directory, overrides enabled");
+        GTraceInformation("[Jarvis.GFxOverrideManager]", "Found GFx directory, overrides enabled");
     }
 
     return true;
@@ -73,12 +73,12 @@ bool GFxOverrideManager::ApplyOverride(const char*& path)
     auto pair = m_overrides.emplace(hash, std::string(diskPath));
     if (!pair.second)
     {
-        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_WARNING, "[Jarvis.GFxOverrideManager]", TRACE_FLAG_CORE, "Failed to insert override for %s", path);
+        GTraceWarning("[Jarvis.GFxOverrideManager]", "Failed to insert override for %s", path);
         return false;
     }
 
     pathOverride = pair.first->second.c_str();
-    Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis.GFxOverrideManager]", TRACE_FLAG_CORE, "Found GFx override: %s => %s", path, pathOverride);
+    GTraceInformation("[Jarvis.GFxOverrideManager]", "Found GFx override: %s => %s", path, pathOverride);
     path = pathOverride;
     return true;
 }
@@ -95,7 +95,7 @@ const char* GFxOverrideManager::GetCachedPathOverride(uint32_t hash)
     {
         // Stale file path, get rid of it
         m_overrides.erase(it);
-        Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis.GFxOverrideManager]", TRACE_FLAG_CORE, "Removed stale cached path override %s", pathOverride.c_str());
+        GTraceInformation("[Jarvis.GFxOverrideManager]", "Removed stale cached path override %s", pathOverride.c_str());
         return nullptr;
     }
 
