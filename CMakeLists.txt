@@ -41,6 +41,7 @@ add_library(jarvis SHARED
   src/GUI/Tabs/Game.cpp
   src/GUI/Tabs/GameDatabase.cpp
   src/GUI/Tabs/Logging.cpp
+  src/GUI/Tabs/Plugins.cpp
   src/GUI/Tabs/XmlConfig.cpp
   src/Hooks/Hooks.cpp
   src/Hooks/HookUtils.cpp
@@ -52,6 +53,8 @@ add_library(jarvis SHARED
   src/Hooks/Implementations/UIScaling.cpp
   src/Hooks/Implementations/UnrealExtensions.cpp
   src/Hooks/Implementations/WinApiWrapper.cpp
+  src/Plugins/PluginApiImpl.cpp
+  src/Plugins/PluginManager.cpp
   src/Systems/DataValidation.cpp
   src/Systems/GFxOverrideManager.cpp
   src/Systems/JarvisConfig.cpp

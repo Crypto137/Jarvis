@@ -7,6 +7,7 @@
 #include "Gazillion/ClientGame/System/ClientAppSettingsPostCoreInit.h"
 #include "Gazillion/Core/String/String.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
+#include "Plugins/PluginManager.h"
 #include "Systems/DataValidation.h"
 #include "Systems/GFxOverrideManager.h"
 #include "Systems/JarvisConfig.h"
@@ -54,6 +55,8 @@ bool __fastcall Initialize(Gazillion::ClientApp* clientApp, const Gazillion::Cli
     UpdateDataValidationString(clientApp->m_clientAppSettingsPostCoreInit);
     GFxOverrideManager::Instance().Initialize();
 
+    PluginManager::Instance().Initialize();
+
     Gazillion::Tracing::OutputToLog(TRACE_LEVEL_INFORMATION, "[Jarvis]", TRACE_FLAG_CORE, "ClientAppWrapper initialized");
 
     return result;
@@ -61,6 +64,8 @@ bool __fastcall Initialize(Gazillion::ClientApp* clientApp, const Gazillion::Cli
 
 void __fastcall Shutdown(Gazillion::ClientApp* clientApp)
 {
+    PluginManager::Instance().Shutdown();
+
     g_ShutdownOriginal(clientApp);
 }
 

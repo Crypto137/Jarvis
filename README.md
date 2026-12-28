@@ -1,6 +1,6 @@
-# Jarvis
+# JARVIS
 
-Jarvis is a code extension mod for the Marvel Heroes game client. It focuses on extending the game's modding capabilities, improving compatibility with modern hardware, and fixing various bugs.
+JARVIS is a code extension mod for the Marvel Heroes game client. It focuses on extending the game's modding capabilities, improving compatibility with modern hardware, and fixing various bugs.
 
 Supported client builds:
 
@@ -16,11 +16,11 @@ Supported client builds:
 
 2. Find the game client's main executable located under `UnrealEngine3/Binaries/Win64` in the client's installation directory. The executable should be named `MarvelHeroesOmega.exe` for later versions of the game, and `MarvelHeroes2016.exe` for pre-BUE versions.
 
-3. Download the [latest release](https://github.com/Crypto137/Jarvis/releases) of Jarvis and extract it.
+3. Download the [latest release](https://github.com/Crypto137/Jarvis/releases) of JARVIS and extract it.
 
 4. In the release you extracted you should have three folders named `v48`, `v52`, and `v53`. Copy the `dinput8.dll` file from the one that matches your client version to the client's main executable folder. If you are not sure which one to pick, use `v52`.
 
-5. Run the game. If Jarvis is installed and running, you should see its version in the bottom left corner of the login screen.
+5. Run the game. If JARVIS is installed and running, you should see its version in the bottom left corner of the login screen.
 
 If you running the game on Linux using Proton, you also need to do the following:
 
@@ -57,6 +57,16 @@ This project is developed with building on Windows using Visual Studio in mind, 
   - By default the patch pak file name is `patch.sip`. This can be customized by including a different name in the argument (e.g. `-patchpak=customname.sip`). This can be used to install multiple game data patches for the different servers you are playing on.
 
 - Implemented validation to make sure the client's game data mods match the server it is connecting to. This validation can be toggled server-side.
+
+- Implemented a code plugin system.
+  
+  - Plugins are `.dll` files that can modify the game client's code.
+  
+  - Plugins are loaded from `Marvel Heroes\UnrealEngine3\Binaries\Win64\Plugins`.
+  
+  - Plugins can inject arbitrary code into the game process. Be careful when installing and running plugins from unknown sources.
+  
+  - See [here](https://github.com/Crypto137/JarvisExamplePlugin) for an example of how to make your own plugin.
 
 - Scaleform GFx (`.gfx`) files can now be placed in the `Marvel Heroes/Data/GFx` folder to be loaded instead of the ones stored in `.upk` archives. This can be used to create UI mods.
 
