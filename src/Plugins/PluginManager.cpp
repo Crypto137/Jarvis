@@ -6,6 +6,7 @@
 
 #include <windows.h>
 
+#include "Gazillion/Core/IO/IO.h"
 #include "Gazillion/Core/Tracing/Tracing.h"
 #include "Plugins/PluginApiImpl.h"
 #include "Systems/JarvisConfig.h"
@@ -15,6 +16,16 @@ namespace Jarvis
 
 namespace
 {
+
+constexpr Gazillion::IO::SymbolicLookupTable<int> s_pluginInitResultLookupTable[] =
+{
+    { ePIR_Success,                     "Success" },
+    { ePIR_GenericFailure,              "Generic Failure" },
+    { ePIR_IncompatibleApiVersion,      "Incompatible API version" },
+    { ePIR_IncompatibleGameVersion,     "Incompatible game version" },
+    { ePIR_IncompatibleGameVersion,     "Incompatible server" },
+    { ePIR_InvalidPluginDll,            "Invalid plugin DLL" },
+};
 
 std::wstring GetModuleDirectory()
 {
@@ -59,7 +70,8 @@ void PluginManager::Initialize()
         if (result)
         {
             // TODO: implement wchar to char conversion to be able to output the file name to log?
-            Gazillion::Tracing::OutputToLog(TRACE_LEVEL_WARNING, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Failed to load plugin (error code %d)", result);
+            const char* resultText = Gazillion::IO::LookupValueToName<int>(result, s_pluginInitResultLookupTable, nullptr);
+            Gazillion::Tracing::OutputToLog(TRACE_LEVEL_WARNING, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Failed to load plugin: %s (result code %d)", resultText, result);
         }
 
     } while (FindNextFileW(hFind, &findData));
@@ -99,17 +111,18 @@ PluginInitResult PluginManager::LoadPlugin(const std::wstring& filePath)
 {
     PluginInitResult result = ePIR_GenericFailure;
 
-    HMODULE hMod = LoadLibraryW(filePath.c_str());
-    if (!hMod)
-        return ePIR_GenericFailure;
+    HMODULE hModule = LoadLibraryW(filePath.c_str());
+    if (!hModule)
+        return ePIR_InvalidPluginDll;
 
-    PluginInitFunc initFunc = reinterpret_cast<PluginInitFunc>(GetProcAddress(hMod, "JarvisPlugin_Init"));
-    if (!initFunc)
-        goto cleanup;
+    PluginInitFunc initFunc = reinterpret_cast<PluginInitFunc>(GetProcAddress(hModule, "JarvisPlugin_Init"));
+    PluginShutdownFunc shutdownFunc = reinterpret_cast<PluginShutdownFunc>(GetProcAddress(hModule, "JarvisPlugin_Shutdown"));
 
-    PluginShutdownFunc shutdownFunc = reinterpret_cast<PluginShutdownFunc>(GetProcAddress(hMod, "JarvisPlugin_Shutdown"));
-    if (!shutdownFunc)
+    if (!initFunc || !shutdownFunc)
+    {
+        result = ePIR_InvalidPluginDll;
         goto cleanup;
+    }
 
     {
         PluginMetadata metadata{};
@@ -140,7 +153,7 @@ PluginInitResult PluginManager::LoadPlugin(const std::wstring& filePath)
     }
 
 cleanup:
-    FreeLibrary(hMod);
+    FreeLibrary(hModule);
     return result;
 }
 

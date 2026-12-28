@@ -14,6 +14,7 @@ enum PluginInitResult
     ePIR_IncompatibleApiVersion,
     ePIR_IncompatibleGameVersion,
     ePIR_IncompatibleServer,
+    ePIR_InvalidPluginDll,
 };
 
 struct PluginMetadata
