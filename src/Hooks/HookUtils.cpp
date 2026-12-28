@@ -5,20 +5,20 @@
 namespace Jarvis::HookUtils
 {
 
-void* GetPointer(uint64_t fileOffset)
+void* GetPointer(uint64_t rva)
 {
-    if (!fileOffset)
+    if (!rva)
         return nullptr;
 
     static uint8_t* base = reinterpret_cast<uint8_t*>(GetModuleHandleW(nullptr));
-    return reinterpret_cast<void*>(base + fileOffset);
+    return reinterpret_cast<void*>(base + rva);
 }
 
-bool Read(const void* address, void* out, size_t size)
+bool Read(const void* target, void* out, size_t size)
 {
     SIZE_T bytesRead = 0;
 
-    if (!ReadProcessMemory(GetCurrentProcess(), address, out, size, &bytesRead))
+    if (!ReadProcessMemory(GetCurrentProcess(), target, out, size, &bytesRead))
         return false;
 
     return bytesRead == size;
@@ -26,13 +26,16 @@ bool Read(const void* address, void* out, size_t size)
 
 void Patch(void** target, void* hook, void** original)
 {
+    if (!target)
+        return;
+
     DWORD oldProtection = 0;
 
     if (!VirtualProtect(target, sizeof(void*), PAGE_READWRITE, &oldProtection))
         return;
 
-    // Saved before the swap, so the hook can never run with a null original.
-    *original = *target;
+    if (original)
+        *original = *target;
 
     InterlockedExchangePointer(reinterpret_cast<PVOID volatile*>(target), hook);
 
