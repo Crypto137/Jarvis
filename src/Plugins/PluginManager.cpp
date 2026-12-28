@@ -43,6 +43,21 @@ std::wstring GetModuleDirectory()
     return std::wstring(view.substr(0, pos));
 }
 
+std::string WideCharToString(const wchar_t* str)
+{
+    if (!str || !*str)
+        return {};
+
+    size_t size = WideCharToMultiByte(CP_UTF8, 0, str, -1, nullptr, 0, nullptr, nullptr);
+    if (size == 0)
+        return {};
+
+    std::string result(size - 1, '\0');
+    WideCharToMultiByte(CP_UTF8, 0, str, -1, result.data(), size, nullptr, nullptr);
+
+    return result;
+}
+
 }  // namespace
 
 void PluginManager::Initialize()
@@ -69,9 +84,10 @@ void PluginManager::Initialize()
         PluginInitResult result = LoadPlugin(pluginPath);
         if (result)
         {
-            // TODO: implement wchar to char conversion to be able to output the file name to log?
+            std::string fileName = WideCharToString(findData.cFileName);
             const char* resultText = Gazillion::IO::LookupValueToName<int>(result, s_pluginInitResultLookupTable, nullptr);
-            Gazillion::Tracing::OutputToLog(TRACE_LEVEL_WARNING, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Failed to load plugin: %s (result code %d)", resultText, result);
+            Gazillion::Tracing::OutputToLog(TRACE_LEVEL_WARNING, "[Jarvis.PluginManager]", TRACE_FLAG_CORE, "Failed to load %s: %s (result code %d)",
+                fileName.c_str(), resultText, result);
         }
 
     } while (FindNextFileW(hFind, &findData));
