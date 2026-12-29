@@ -24,13 +24,20 @@ void Draw()
 
     if (ImGui::CollapsingHeader("Plugins", ImGuiTreeNodeFlags_DefaultOpen))
     {
-        for (auto& plugin : s_plugins)
+        if (!s_plugins.empty())
         {
-            ImGui::Text("  %s", plugin.name);
-            ImGui::Text("  Version: %s", plugin.version);
-            ImGui::Text("  Developer: %s", plugin.developer);
-            ImGui::TextWrapped(plugin.description);
-            ImGui::Separator();
+            for (auto& plugin : s_plugins)
+            {
+                ImGui::Text("  %s", plugin.name);
+                ImGui::Text("  Version: %s", plugin.version);
+                ImGui::Text("  Developer: %s", plugin.developer);
+                ImGui::TextWrapped(plugin.description);
+                ImGui::Separator();
+            }
+        }
+        else
+        {
+            ImGui::TextWrapped("No plugins are currently loaded.");
         }
     }
 }
